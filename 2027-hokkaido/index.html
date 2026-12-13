@@ -243,6 +243,18 @@ section{margin-top:52px}
 }
 .maplink svg{flex:none}
 
+/* 景點後的 Google 地圖連結 */
+.gmap{display:inline-flex; align-items:center; gap:3px; margin:1px 0 1px 7px; padding:1px 8px 1px 6px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--sea); font-size:12px; font-weight:650; line-height:1.55; letter-spacing:0; white-space:nowrap; vertical-align:1px}
+.gmap + .gmap{margin-left:5px}
+.gmap:hover{background:var(--sea-wash); border-color:var(--sea); text-decoration:none}
+.gmap svg{flex:none}
+.plan-b .gmap,.opt .gmap{color:var(--sun-ink)}
+.plan-b .gmap:hover,.opt .gmap:hover{background:var(--sun-wash); border-color:var(--sun-deep)}
+.opt-h .gmap{margin-left:0}
+@media (max-width:560px){
+  .gmap{padding:3px 9px 3px 7px}
+}
+
 /* ---------- bookings table ---------- */
 .tablebox{background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); overflow-x:auto}
 table{border-collapse:collapse; width:100%; min-width:660px; font-size:13.5px}
@@ -485,7 +497,7 @@ section.plan-b{border-left-color:var(--sun-deep)}
   </div>
   <a class="nextup" id="nextup" href="#todo" hidden></a>
   <div class="costband">
-    <div class="cb-total"><span>旅程花費・行前估算</span><b>約 NT$246,000</b><span class="cb-sub">＝已確定 NT$229,799＋預估待付約 ¥69,000–93,000（NT$14,000–19,000）；不含餐飲、購物與現場付的宿泊稅</span></div>
+    <div class="cb-total"><span>旅程花費・行前估算</span><b>約 NT$245,000</b><span class="cb-sub">＝已確定 NT$229,799＋預估待付約 ¥62,000–86,000（NT$13,000–17,000）；不含餐飲、購物與現場付的宿泊稅</span></div>
     <div class="cb-items">
       <div class="cb-grp">
         <div class="cb-gh">已確定</div>
@@ -497,11 +509,11 @@ section.plan-b{border-left-color:var(--sun-deep)}
         <div class="cb-gh">預估待付</div>
         <div class="cb-i"><span class="cb-k"><span class="em" aria-hidden="true">⛷️</span>滑雪課</span> <b>¥26,000–37,000</b></div>
         <div class="cb-i"><span class="cb-k"><span class="em" aria-hidden="true">🦀</span>雪場蟹</span> <b>¥20,000–33,000</b></div>
-        <div class="cb-i"><span class="cb-k"><span class="em" aria-hidden="true">🎟️</span>門票</span> <b>約 ¥12,000</b></div>
+        <div class="cb-i"><span class="cb-k"><span class="em" aria-hidden="true">🎟️</span>門票</span> <b>約 ¥5,000</b></div>
         <div class="cb-i"><span class="cb-k"><span class="em" aria-hidden="true">⛽</span>油錢・過路費・停車</span> <b>約 ¥11,000</b></div>
       </div>
     </div>
-    <div class="cb-note">已確定＝機票、三家住宿與租車的實付金額（乃の風以台幣計價，留壽都 ¥264,960、クロスホテル ¥54,900、Toyota 租車 ¥70,867）。日圓換算用 2026/10/12 匯率 1 JPY ≈ NT$0.202。待付為滑雪課、雪場蟹、門票（小樽水族館或白色戀人公園、熊牧場、汽船）與油錢、過路費、札幌停車的估算。</div>
+    <div class="cb-note">已確定＝機票、三家住宿與租車的實付金額（乃の風以台幣計價，留壽都 ¥264,960、クロスホテル ¥54,900、Toyota 租車 ¥70,867）。日圓換算用 2026/10/12 匯率 1 JPY ≈ NT$0.202。待付為滑雪課、雪場蟹、門票（小樽水族館或白色戀人公園）與油錢、過路費、札幌停車的估算。</div>
   </div>
   <div class="flights">
     <div class="flight">
@@ -717,12 +729,12 @@ section.plan-b{border-left-color:var(--sun-deep)}
       <section class="plan plan-a" aria-labelledby="d1-plan-a">
         <div class="plan-h" id="d1-plan-a"><span class="plan-tag">A 案</span><span class="vh">・</span><span class="plan-name">準時抵達</span><small>道央道約 110 km、1.5 小時</small></div>
       <ul class="tl">
-        <li><span class="tt">13:20</span><span class="tx">抵達新千歳機場<small>入境、提行李約 1 小時。國際線航廈 I。</small></span></li>
-        <li><span class="tt">14:30</span><span class="tx">Toyota 新千歳空港ポプラ店取車<small>入境後到航廈的 Toyota 櫃台報到，搭免費接送巴士到店約 9 分。SIENTA Hybrid 4WD（7 人座，已指定車型）、雪胎、ETC 卡、成長型座椅 1 張。證件：台灣駕照正本＋日文譯本＋護照。預約號 99943701700。</small></span></li>
+        <li><span class="tt">13:20</span><span class="tx">抵達新千歳機場<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：新千歲機場國際線航廈"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>入境、提行李約 1 小時。國際線航廈 I。</small></span></li>
+        <li><span class="tt">14:30</span><span class="tx">Toyota 新千歳空港ポプラ店取車<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%88%E3%83%A8%E3%82%BF%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%E3%83%9D%E3%83%97%E3%83%A9%E5%BA%97" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：トヨタレンタカー 新千歳空港ポプラ店"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>入境後到航廈的 Toyota 櫃台報到，搭免費接送巴士到店約 9 分。SIENTA Hybrid 4WD（7 人座，已指定車型）、雪胎、ETC 卡、成長型座椅 1 張。證件：台灣駕照正本＋日文譯本＋護照。預約號 99943701700。</small></span></li>
         <li><span class="tt">15:00</span><span class="tx">道央道 → 虻田洞爺湖 IC → 洞爺湖溫泉<small>約 110 km、1.5 小時，過路費約 ¥3,100。日落 16:33，最後一小段會天黑，慢慢開。</small></span></li>
-        <li><span class="tt">16:30</span><span class="tx">乃の風 入住<small>房內有湖景溫泉浴池。先上屋頂天空露天 TENQOO 看夜景，男女分開、每日對調。</small></span></li>
+        <li><span class="tt">16:30</span><span class="tx">乃の風 入住<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B6%20%E3%83%AC%E3%82%A4%E3%82%AF%E3%83%93%E3%83%A5%E3%83%BCTOYA%20%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：乃の風リゾート"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>房內有湖景溫泉浴池。先上屋頂天空露天 TENQOO 看夜景，男女分開、每日對調。</small></span></li>
         <li><span class="tt">17:30</span><span class="tx">Le Vent 湖景自助晚餐<small>17:00–21:00，含在房價內。</small></span></li>
-        <li><span class="tt">晚上</span><span class="tx">洞爺湖溫泉街燈光隧道<small>17:00–22:00 點燈，走路可到。2026-27 期程官方標「預定」。</small></span></li>
+        <li><span class="tt">晚上</span><span class="tx">洞爺湖溫泉街燈光隧道<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B4%9E%E7%88%BA%E6%B9%96%E6%B8%A9%E6%B3%89%20%E3%82%A4%E3%83%AB%E3%83%9F%E3%83%8D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%88%E3%83%B3%E3%83%8D%E3%83%AB" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：洞爺湖溫泉街燈光隧道"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>17:00–22:00 點燈，走路可到。2026-27 期程官方標「預定」。</small></span></li>
       </ul>
       </section>
       <section class="plan plan-b" aria-labelledby="d1-plan-b">
@@ -731,7 +743,7 @@ section.plan-b{border-left-color:var(--sun-deep)}
           <li><span class="tt">先查</span><span class="tx">ドラとら看道央道封閉區間<small>封閉多半只是部分區間，能分段走高速就分段走，封閉段改走國道 36、37 號繞過去。</small></span></li>
           <li><span class="tt">改道</span><span class="tx">整段封閉走沿海國道 36、37 號<small>苫小牧 → 白老 → 登別 → 室蘭 → 伊達 → 洞爺湖溫泉，約 125–135 km，冬季抓 3–3.5 小時（估）。不走支笏湖、美笛峠（國道 276），那段大雪會預防性封閉，又是夜間山路。</small></span></li>
           <li><span class="tt">晚餐</span><span class="tx">Le Vent 21:00 收餐<small>走高速最晚約 18:30 取車出發才趕得上；17:30 後才走一般道就趕不上，先在機場或 Seicomart 買晚餐。預計 19:00 後才到就打給乃の風 0570-026571（受理 10:00–17:00，確定延誤就在機場先打）。</small></span></li>
-          <li><span class="tt">取車</span><span class="tx">Toyota ポプラ店冬季營業到 20:00<small>班機延誤超過約 5 小時，先打 0123-23-0100。</small></span></li>
+          <li><span class="tt">取車</span><span class="tx">Toyota ポプラ店冬季營業到 20:00<small>預約取車 14:30；過了 1 小時（15:30）還沒到店簽約，預約可能被取消。確定 15:30 前到不了，先打 0123-23-0100。</small></span></li>
         </ul>
       </section>
       </div>
@@ -770,37 +782,36 @@ section.plan-b{border-left-color:var(--sun-deep)}
       <ul class="tl">
         <li><span class="tt">07:00</span><span class="tx">日出，屋頂露天看雪看湖<small>這是整趟「邊泡湯邊看雪」的正場，開到 11:00。</small></span></li>
         <li><span class="tt">08:00</span><span class="tx">早餐 Le Vent<small>7:00–10:00。</small></span></li>
-        <li><span class="tt">10:00</span><span class="tx">飯店旁足湯「洞龍之湯」、湖畔雕刻公園散步<small>足湯 10:00–16:00 免費。步道有除雪但結冰，穿防滑鞋。</small></span></li>
+        <li><span class="tt">10:00</span><span class="tx">飯店旁足湯「洞龍之湯」、湖畔雕刻公園散步<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B4%9E%E9%BE%8D%E3%81%AE%E6%B9%AF%20%E8%B6%B3%E6%B9%AF" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：洞龍之湯"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>洞龍之湯</a><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%81%86%E3%82%84%E6%B9%96%E3%81%90%E3%82%8B%E3%81%A3%E3%81%A8%E5%BD%AB%E5%88%BB%E5%85%AC%E5%9C%92" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：雕刻公園"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>雕刻公園</a><small>足湯 10:00–16:00 免費。步道有除雪但結冰，穿防滑鞋。</small></span></li>
         <li><span class="tt">11:00</span><span class="tx">退房，溫泉街先加滿油<small>往留壽都途中約 30 km 沒有商店。溫泉街有 Seicomart、7-11 與兩家加油站。</small></span></li>
-        <li><span class="tt">11:15</span><span class="tx">昭和新山熊牧場<small>車程約 10 分，8:30–16:30。大人 ¥1,000、6 歲以上 ¥500、未滿 6 歲免費；餵食餅乾 ¥200。全程露天，抓 45 分鐘。<a href="https://kumakuma.co.jp/" target="_blank" rel="noopener">官網</a></small></span></li>
-        <li><span class="tt">12:15</span><span class="tx">午餐 わかさいも本舗 2F 仙堂庵<small>11:00–15:00，和室座位，扇貝茶碗蒸御膳 ¥1,298，停車免費。備案：望羊蹄（週四有開，11:00–15:30）。</small></span></li>
       </ul>
       <div class="plans">
       <section class="plan plan-a" aria-labelledby="d2-plan-a">
-        <div class="plan-h" id="d2-plan-a"><span class="plan-tag">A 案</span><span class="vh">・</span><span class="plan-name">天氣好，下午玩雪上泛舟</span><small>晴或小雪・國道 230 順路</small></div>
+        <div class="plan-h" id="d2-plan-a"><span class="plan-tag">A 案</span><span class="vh">・</span><span class="plan-name">天氣好，湖西岸三站再進留壽都</span><small>晴或小雪・由南往北不走回頭路</small></div>
         <ul class="tl">
-          <li><span class="tt">13:15</span><span class="tx">サイロ展望台雪遊廣場<small>國道 230 上、往留壽都順路，離溫泉街約 7 km。雪上泛舟（雪地摩托車拖著跑的雪橇）約 10 分，大人 ¥2,000、12 歲以下 ¥1,500，兩個小孩都能玩；雪地摩托車同乘 15 分，駕駛 ¥5,000＋後座 ¥2,500，後座限 6 歲以上。10:00–15:30、不定休，今季最快 12 月底開場。<a href="https://snow.toyako.biz/" target="_blank" rel="noopener">官網</a></small></span></li>
-          <li><span class="tt">備選</span><span class="tx">洞爺湖汽船（サイロ沒開時）<small>汽船 9:00–16:00 每小時一班，45 分鐘繞湖不登島，甲板可餵海鷗，大人 ¥1,800、小學生 ¥900。搭 13:00 那班。</small></span></li>
-          <li><span class="tt">14:15</span><span class="tx">レークヒル・ファーム<small>牧場直營義式冰淇淋，同在國道 230 上。冬季 9:00–17:00（官網未標年度，咖啡廳冬季可能休息）。</small></span></li>
-          <li><span class="tt">14:45</span><span class="tx">出發往留壽都<small>沿國道 230 繼續往北，15:15 前後到 Rusutsu。</small></span></li>
+          <li><span class="tt">11:30</span><span class="tx">午餐 レークヒル・ファーム<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AC%E3%83%BC%E3%82%AF%E3%83%92%E3%83%AB%E3%83%BB%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：レークヒル・ファーム"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>國道 230 上，離溫泉街約 9 km、冬季抓 20 分。牧場直營咖啡廳，有咖哩（村一番カレー）和披薩，飯後吃義式冰淇淋，單球約 ¥400。冬季 9:00–17:00、供餐到 16:30，停車免費。2022–23 年冬天咖啡廳曾在 1、2 月停開、只賣冰淇淋，今季公告還查不到，出發前先確認（0142-83-3376）；沒供餐就改吃サイロ展望台 2F 餐廳（11:30–13:30）。 <a href="https://www.lake-hill.com/" target="_blank" rel="noopener">官網</a></small></span></li>
+          <li><span class="tt">12:40</span><span class="tx">サイロ展望台<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%82%A4%E3%83%AD%E5%B1%95%E6%9C%9B%E5%8F%B0" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：サイロ展望台"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>往北 2 km、約 5 分。展望台與停車免費，俯瞰洞爺湖全景；1F 賣店冬季 8:30–17:00，廁所在賣店裡。旁邊的雪遊廣場 10:00–15:30、不定休：雪上泛舟（雪地摩托車拖著跑的雪橇）約 10 分，大人 ¥2,000、12 歲以下 ¥1,500，今季預定 1/5 開始、會看降雪調整；雪地摩托車同乘 15 分，駕駛 ¥5,000＋後座 ¥2,500，後座限 6 歲以上，Patty 不能坐。要玩雪就多留 30 分，後面順延。 <a href="https://snow.toyako.biz/" target="_blank" rel="noopener">官網</a></small></span></li>
+          <li><span class="tt">13:30</span><span class="tx">浮見堂公園<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%AE%E8%A6%8B%E5%A0%82%E5%85%AC%E5%9C%92" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：浮見堂公園"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B4%9E%E7%88%BA%E6%B0%B4%E3%81%AE%E9%A7%85" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：とうや水の駅"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>とうや水の駅</a><small>從國道 230 轉道道 285 號下到湖邊，約 5 km、冬季抓 15 分。湖岸岬角上的朱紅色小堂，洞爺湖八景之一，岸邊還有三件雕刻；停車免費，抓 20–30 分。公園廁所冬季關閉，先在サイロ上好。停車場與步道冬天有沒有除雪查不到，進不去就改到北邊 1 km 的とうや水の駅（9:00–17:00）看湖、上廁所。</small></span></li>
+          <li><span class="tt">14:05</span><span class="tx">出發往留壽都<small>往北接道道 66 號，4 km 後上國道 230，全程約 20 km、冬季抓 40 分，14:45 前後到 Rusutsu。道道 66 號有管制就回道道 285 號上國道 230，多 2 km。</small></span></li>
         </ul>
       </section>
       <section class="plan plan-b" aria-labelledby="d2-plan-b">
         <div class="plan-h" id="d2-plan-b"><span class="plan-tag">B 案</span><span class="vh">・</span><span class="plan-name">大雪或強風，室內為主</span><small>趁白天早點開到留壽都</small></div>
         <ul class="tl">
-          <li><span class="tt">13:00</span><span class="tx">洞爺湖火山科學館<small>10:00–16:00，大人 ¥800、中小學生 ¥400、未就學免費，室內有防災模擬與三面銀幕。熊牧場全程露天，雪大就跳過、午餐後直接來。</small></span></li>
-          <li><span class="tt">13:45</span><span class="tx">出發往留壽都<small>道道 2 號接國道 230 號，30 km，冬季 40–50 分。花和到留壽都一段容易地吹雪，趁白天慢慢開；道の駅 230ルスツ（冬季 9:00–17:00，出發前再確認）可以上廁所。</small></span></li>
+          <li><span class="tt">11:10</span><span class="tx">洞爺湖火山科學館<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B4%9E%E7%88%BA%E6%B9%96%E3%83%93%E3%82%B8%E3%82%BF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%BB%E7%81%AB%E5%B1%B1%E7%A7%91%E5%AD%A6%E9%A4%A8" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：洞爺湖火山科學館"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>就在溫泉街，10:00–16:00，大人 ¥800、中小學生 ¥400、未就學免費，室內有防災模擬與三面銀幕，抓 45 分。</small></span></li>
+          <li><span class="tt">12:15</span><span class="tx">午餐 レークヒル・ファーム<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AC%E3%83%BC%E3%82%AF%E3%83%92%E3%83%AB%E3%83%BB%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：レークヒル・ファーム"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>國道 230 上順路，離溫泉街約 9 km、冬季抓 20 分。供餐時間與備案同 A 案。</small></span></li>
+          <li><span class="tt">13:15</span><span class="tx">出發往留壽都<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%82%A4%E3%83%AD%E5%B1%95%E6%9C%9B%E5%8F%B0" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：サイロ展望台"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>サイロ展望台</a><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%20230%E3%83%AB%E3%82%B9%E3%83%84" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：道の駅 230ルスツ"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>道の駅 230ルスツ</a><small>沿國道 230 往北 23 km，冬季抓 50 分，14:05 前後到。サイロ展望台就在 2 km 外的路邊，看得到湖再停 10 分鐘；浮見堂公園要下到湖邊，這案跳過。花和到留壽都一段容易地吹雪，趁白天慢慢開；道の駅 230ルスツ（冬季 9:00–17:00，出發前再確認）可以上廁所。</small></span></li>
           <li><span class="tt">入住後</span><span class="tx">Rusutsu 蠟燭手作<small>到活動櫃台當天報名，14:30、15:30 都有場次，每人 ¥3,000 含材料、約 1 小時。</small></span></li>
         </ul>
       </section>
       </div>
       <ul class="tl">
-        <li><span class="tt">15:00</span><span class="tx">Rusutsu 本館入住<small>行李放好，從房間拿毛巾去サウスウイング 1F 造浪池，14:00–21:00 住客免費。</small></span></li>
+        <li><span class="tt">15:00</span><span class="tx">Rusutsu 本館入住<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AB%E3%82%B9%E3%83%84%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%EF%BC%86%E3%82%B3%E3%83%B3%E3%83%99%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：ルスツリゾートホテル"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>行李放好，從房間拿毛巾去サウスウイング 1F 造浪池，14:00–21:00 住客免費。</small></span></li>
         <li><span class="tt">17:30</span><span class="tx">Oktoberfest 自助晚餐<small>開門就進場避開叫號等候。本ズワイガニ吃到飽已含在方案內。</small></span></li>
         <li><span class="tt">20:00</span><span class="tx">溫泉 ことぶきの湯・旋轉木馬<small>ことぶきの湯 在ノースウイング 6F，14:00–25:00；旋轉木馬在ノース地面層，免費。</small></span></li>
       </ul>
-      <div class="warnline"><b>路況</b><span>國道 230 花和～留壽都一段是地吹雪與連環車禍常發區，冬季常有交通管制。能見度變差就大減速、拉開車距。</span></div>
-      <div class="hintline"><span>💡</span><span><b>有珠山纜車</b>近五年有四年在 1 月中下旬檢修停駛，2027 年檢修日 11 月才公布，所以沒排進去；若有開就是 13:00 的好選項。造浪池滑水道限身高 130 cm，浪偏強，Patty 要抱著玩；泳池不提供毛巾也不租泳圈。</span></div>
+      <div class="warnline"><b>路況</b><span>國道 230 花和～留壽都一段是地吹雪與連環車禍常發區，冬季常有交通管制。能見度變差就大減速、拉開車距。湖西岸的道道 578 號月浦～三豊段冬季封閉（10/30–4/16），導航帶你走湖邊那條就改走國道 230。</span></div>
+      <div class="hintline"><span>💡</span><span><b>有珠山纜車</b> 2027/1/12–3/7 整備停駛（官網行事曆），1/21 沒開，所以沒排。造浪池滑水道限身高 130 cm，浪偏強，Patty 要抱著玩；泳池不提供毛巾也不租泳圈。</span></div>
 
       <div class="stay">
         <div class="s-label">今晚住宿 · 連住 2 晚（1/21–1/23）</div>
@@ -823,7 +834,7 @@ section.plan-b{border-left-color:var(--sun-deep)}
       </div>
 
       <div class="drive">
-        <span class="km">乃の風 → 熊牧場 → 仙堂庵 → 汽船乘船場 → Rusutsu 約 45 km</span>
+        <span class="km">乃の風 → レークヒル・ファーム → サイロ展望台 → 浮見堂公園 → Rusutsu 約 36 km</span>
         <a class="maplink" data-route="d2" href="#" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>當日路線</a>
       </div>
     </div>
@@ -874,12 +885,12 @@ section.plan-b{border-left-color:var(--sun-deep)}
         <ul class="tl">
           <li><span class="tt">07:30</span><span class="tx">早餐後收行李</span></li>
           <li><span class="tt">10:00</span><span class="tx">退房出發<small>國道 230、276 到倶知安，轉國道 393 經赤井川翻毛無峠下小樽，約 85 km、冬天抓 1 小時 50 分。</small></span></li>
-          <li><span class="tt">11:50</span><span class="tx">小樽午餐<small>小樽駅旁三角市場海鮮丼，或壽司屋通的壽司店；停車用市場或堺町通周邊的投幣停車場。帶小孩也可以改若鶏時代なると本店（JR 小樽駅步行約 6 分，炸半雞；營業時間出發前再確認）。</small></span></li>
-          <li><span class="tt">13:15</span><span class="tx">おたる水族館<small>祝津，從運河開車約 15 分。冬季 2026/12/12–2027/2/23 開館 10:00–16:00、最後入館 15:30；企鵝雪中散步上一季每天 11:30／12:40／13:30／14:40 四場，2026-27 場次 11 月公布。大人 ¥1,800、小學生 ¥700、3–5 歲 ¥350（通常期票價）。<a href="https://otaru-aq.jp/" target="_blank" rel="noopener">官網</a></small></span></li>
-          <li><span class="tt">15:00</span><span class="tx">堺町通與運河<small>LeTAO、六花亭、北菓楼試吃，音樂盒堂整點蒸氣鐘；16:30 前後天黑，運河瓦斯燈點亮最好拍。想搭運河遊船：冬季船上有頂棚，日間每 30 分一班、約 40 分，大人 ¥1,800、小學生 ¥500，每位大人可帶 1 名幼兒免費；開船前 15 分到中央橋售票處（1 月班次看官網）。</small></span></li>
+          <li><span class="tt">11:50</span><span class="tx">小樽午餐<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%20%E4%B8%89%E8%A7%92%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：三角市場"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>三角市場</a><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8B%A5%E9%B6%8F%E6%99%82%E4%BB%A3%E3%81%AA%E3%82%8B%E3%81%A8%20%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：なると本店"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>なると本店</a><small>小樽駅旁三角市場海鮮丼，或壽司屋通的壽司店；停車用市場或堺町通周邊的投幣停車場。帶小孩也可以改若鶏時代なると本店（JR 小樽駅步行約 6 分，炸半雞；營業時間出發前再確認）。</small></span></li>
+          <li><span class="tt">13:15</span><span class="tx">おたる水族館<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%9F%E3%82%8B%E6%B0%B4%E6%97%8F%E9%A4%A8" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：おたる水族館"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>祝津，從運河開車約 15 分。冬季 2026/12/12–2027/2/23 開館 10:00–16:00、最後入館 15:30；企鵝雪中散步上一季每天 11:30／12:40／13:30／14:40 四場，2026-27 場次 11 月公布。大人 ¥1,800、小學生 ¥700、3–5 歲 ¥350（通常期票價）。<a href="https://otaru-aq.jp/" target="_blank" rel="noopener">官網</a></small></span></li>
+          <li><span class="tt">15:00</span><span class="tx">堺町通與運河<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：堺町通"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>堺町通</a><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：小樽運河"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>小樽運河</a><small>LeTAO、六花亭、北菓楼試吃，音樂盒堂整點蒸氣鐘；16:30 前後天黑，運河瓦斯燈點亮最好拍。想搭運河遊船：冬季船上有頂棚，日間每 30 分一班、約 40 分，大人 ¥1,800、小學生 ¥500，每位大人可帶 1 名幼兒免費；開船前 15 分到中央橋售票處（1 月班次看官網）。</small></span></li>
           <li><span class="tt">16:45</span><span class="tx">出發回札幌<small>札樽道 小樽 IC → 札幌北 IC，到 クロスホテル札幌 約 55 分。</small></span></li>
-          <li><span class="tt">17:40</span><span class="tx">入住 クロスホテル札幌，車停館內<small>北 2 条西 2 丁目 23。館內立體停車場住客一次 ¥1,500，先到先停；車停到隔天開去機場還，這晚不用還車。</small></span></li>
-          <li><span class="tt">19:00</span><span class="tx">薄野雪場蟹吃到飽<small>從大通駅搭東豐線 1 站到豊水すすきの（難陀在南 5 条西 2 丁目サイバーシティビル B2F，只收現金，最後入店 19:30）；時間來不及就改えびかに合戦（南 4 条西 5 丁目，營業到 23:00）。</small></span></li>
+          <li><span class="tt">17:40</span><span class="tx">入住 クロスホテル札幌，車停館內<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AF%E3%83%AD%E3%82%B9%E3%83%9B%E3%83%86%E3%83%AB%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：クロスホテル札幌"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>北 2 条西 2 丁目 23。館內立體停車場住客一次 ¥1,500，先到先停；車停到隔天開去機場還，這晚不用還車。</small></span></li>
+          <li><span class="tt">19:00</span><span class="tx">薄野雪場蟹吃到飽<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9B%A3%E9%99%80%20%E6%9C%AD%E5%B9%8C%20%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：難陀"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>難陀</a><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%88%E3%81%B3%E3%81%8B%E3%81%AB%E5%90%88%E6%88%A6%20%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：えびかに合戦"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>えびかに合戦</a><small>從大通駅搭東豐線 1 站到豊水すすきの（難陀在南 5 条西 2 丁目サイバーシティビル B2F，只收現金，最後入店 19:30）；時間來不及就改えびかに合戦（南 4 条西 5 丁目，營業到 23:00）。</small></span></li>
         </ul>
       </section>
       <section class="plan plan-b" aria-labelledby="d4-plan-b">
@@ -887,30 +898,30 @@ section.plan-b{border-left-color:var(--sun-deep)}
         <ul class="tl">
           <li><span class="tt">07:30</span><span class="tx">早餐後收行李</span></li>
           <li><span class="tt">10:00</span><span class="tx">退房，行李寄住客專用投幣櫃<small>向櫃台拿代幣免費。旋轉木馬與遊戲區再玩一下。</small></span></li>
-          <li><span class="tt">11:00</span><span class="tx">出發往札幌<small>國道 230 中山峠，約 80 km、90 分。峠頂的道の駅望羊中山可停 15–20 分吃炸馬鈴薯（あげいも），冬季外帶與商店 9:00–17:00。</small></span></li>
+          <li><span class="tt">11:00</span><span class="tx">出發往札幌<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%20%E6%9C%9B%E7%BE%8A%E4%B8%AD%E5%B1%B1" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：道の駅望羊中山"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>道の駅望羊中山</a><small>國道 230 中山峠，約 80 km、90 分。峠頂的道の駅望羊中山可停 15–20 分吃炸馬鈴薯（あげいも），冬季外帶與商店 9:00–17:00。</small></span></li>
           <li><span class="tt">午後</span><span class="tx">下午三選一<small>看天氣和小孩想玩什麼，從下面 B1、B2、B3 挑一個。</small></span></li>
-          <li><span class="tt">傍晚</span><span class="tx">入住 クロスホテル札幌，車停館內<small>北 2 条西 2 丁目 23。館內立體停車場住客一次 ¥1,500，先到先停；車停到隔天，晚上靠地鐵。</small></span></li>
-          <li><span class="tt">18:00</span><span class="tx">薄野雪場蟹吃到飽<small>從大通駅搭東豐線 1 站到豊水すすきの（難陀），或南北線 1 站到すすきの。難陀 90 分 ¥9,980、5–11 歲 ¥6,500，最後入店 19:30；えびかに合戦 ¥10,000、小學生半價，營業到 23:00；HARBOR SAPPORO 60 分 ¥6,600 起最省。三家都要 11 月下旬才開放 1/23 訂位。</small></span></li>
-          <li><span class="tt">20:00</span><span class="tx">站前通白色燈節<small>點燈到 2/11。</small></span></li>
+          <li><span class="tt">傍晚</span><span class="tx">入住 クロスホテル札幌，車停館內<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AF%E3%83%AD%E3%82%B9%E3%83%9B%E3%83%86%E3%83%AB%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：クロスホテル札幌"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>北 2 条西 2 丁目 23。館內立體停車場住客一次 ¥1,500，先到先停；車停到隔天，晚上靠地鐵。</small></span></li>
+          <li><span class="tt">18:00</span><span class="tx">薄野雪場蟹吃到飽<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9B%A3%E9%99%80%20%E6%9C%AD%E5%B9%8C%20%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：難陀"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>難陀</a><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%88%E3%81%B3%E3%81%8B%E3%81%AB%E5%90%88%E6%88%A6%20%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：えびかに合戦"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>えびかに合戦</a><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=The%20HARBOR%20SAPPORO" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：HARBOR SAPPORO"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>HARBOR SAPPORO</a><small>從大通駅搭東豐線 1 站到豊水すすきの（難陀），或南北線 1 站到すすきの。難陀 90 分 ¥9,980、5–11 歲 ¥6,500，最後入店 19:30；えびかに合戦 ¥10,000、小學生半價，營業到 23:00；HARBOR SAPPORO 60 分 ¥6,600 起最省。三家都要 11 月下旬才開放 1/23 訂位。</small></span></li>
+          <li><span class="tt">20:00</span><span class="tx">站前通白色燈節<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E9%A7%85%E5%89%8D%E9%80%9A" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：札幌站前通"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>點燈到 2/11。</small></span></li>
         </ul>
       </section>
       </div>
       <section class="opts" aria-labelledby="d4-opts">
         <div class="opts-h" id="d4-opts">B 案下午三選一</div>
         <div class="opt">
-          <div class="opt-h"><span class="opt-tag">B1</span><span class="opt-name">白い恋人パーク（宮の沢）</span></div>
+          <div class="opt-h"><span class="opt-tag">B1</span><span class="opt-name">白い恋人パーク（宮の沢）</span><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%99%BD%E3%81%84%E6%81%8B%E4%BA%BA%E3%83%91%E3%83%BC%E3%82%AF" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：白い恋人パーク"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a></div>
           <div class="opt-when">什麼時候選：下雪、想待室內</div>
           <div class="opt-body">冬季點燈期間（12/1–3/31）營業到 19:00，有料區最後入館 16:30，入館後可以留到天黑看中庭點燈（官網平常時段寫 17:30，出發前再確認）。有料區大人 ¥1,200、4 歲到國中生 ¥600、3 歲以下免費；巧克力筆畫心形白色戀人、餅乾裝飾等體驗要先在官網 webket 預約；小人國 Gulliver Town 小學生以下須家長陪同。雪太大想全室內就改新札幌的青少年科学館（9:30–16:30，隔壁有 Sunpiazza 水族館）。<a href="https://www.shiroikoibitopark.jp/" target="_blank" rel="noopener">官網</a></div>
           <div class="opt-time">12:30 札幌午餐 → 13:30 入館 → 16:00 入住</div>
         </div>
         <div class="opt">
-          <div class="opt-h"><span class="opt-tag">B2</span><span class="opt-name">滝野スノーワールド</span></div>
+          <div class="opt-h"><span class="opt-tag">B2</span><span class="opt-name">滝野スノーワールド</span><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9B%BD%E5%96%B6%E6%BB%9D%E9%87%8E%E3%81%99%E3%81%9A%E3%82%89%E3%82%93%E4%B8%98%E9%99%B5%E5%85%AC%E5%9C%92" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：滝野すずらん丘陵公園"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a></div>
           <div class="opt-when">什麼時候選：天氣好、沒風，還想玩雪</div>
           <div class="opt-body">国営滝野すずらん丘陵公園的冬季雪樂園，今季 12/23 開園，9:00–16:00、入園免費、停車 ¥500（只收現金）。免費的雪上甜甜圈（チューブそり）滑道 100–200 m，4 歲以上可以自己坐，拖繩 9:15–15:30（時間與滑道長度是官網往年資料；上一季 1 月第 3 週才全面開放，出發前看官網）；另有兒童雪橇區、可堆雪人的雪地和室內遊具「虹の巣ドーム」。午餐在園內カントリーハウス（營業時間官網未列）。下中山峠經定山渓過去，從 Rusutsu 約 70 km、冬季約 1.5 小時（估）；回飯店約 19 km、40–50 分（估）。<a href="https://takinopark.com/" target="_blank" rel="noopener">官網</a></div>
           <div class="opt-time">10:00 退房就出發 → 10:45 望羊中山 → 12:05 到園午餐 → 12:50–15:30 玩雪 → 16:40 入住 → 18:30 晚餐</div>
         </div>
         <div class="opt">
-          <div class="opt-h"><span class="opt-tag">B3</span><span class="opt-name">円山動物園＋藻岩山夜景</span></div>
+          <div class="opt-h"><span class="opt-tag">B3</span><span class="opt-name">円山動物園＋藻岩山夜景</span><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E5%B8%82%E5%86%86%E5%B1%B1%E5%8B%95%E7%89%A9%E5%9C%92" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：円山動物園"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>円山動物園</a><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%82%E3%81%84%E3%82%8F%E5%B1%B1%E9%BA%93%E9%A7%85" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：藻岩山纜車"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>藻岩山纜車</a></div>
           <div class="opt-when">什麼時候選：天氣好，但不想再玩雪</div>
           <div class="opt-body">円山動物園冬季 9:30–16:00、最後入園 15:30，大人 ¥800（部分資料仍寫 ¥600，以現場為準）、國中以下免費，停車 ¥700（出發前再確認）；北極熊等室內館多。15:40 轉藻岩山纜車看日落與夜景：纜車加迷你纜車來回大人 ¥2,100、小學生 ¥1,050、學齡前免費，冬季營業到 22:00，強風會停駛。<a href="https://mt-moiwa.jp/" target="_blank" rel="noopener">藻岩山官網</a></div>
           <div class="opt-time">10:00 退房就出發 → 12:15 円山午餐 → 13:00–15:20 動物園 → 15:40 藻岩山 → 17:30 入住 → 19:00 晚餐</div>
@@ -918,7 +929,7 @@ section.plan-b{border-left-color:var(--sun-deep)}
       </section>
       <div class="warnline"><b>晚餐時間</b><span>車停飯店過夜、不用趕還車，兩案都從容；要注意的是難陀最後入店 19:30，訂位時 A 案選 19:00、B 案選 18:00（B2、B3 比較晚回飯店，要訂 18:30–19:00），或直接訂營業到 23:00 的えびかに合戦。</span></div>
       <div class="hintline"><span>💡</span><span><b>小樽提醒</b>——1/23 是週六，堺町通人多；運河、堺町、祝津水族館三點之間都開車移動，5 歲走雪地才不會太累。毛無峠是山路，路面壓雪結冰，跟著前車慢慢開；前面兩天在留壽都開過雪路再決定，怕就走 B 案，札幌一樣好玩。</span></div>
-      <div class="hintline"><span>💡</span><span><b>晚上加碼</b>——中島公園新會場 SNOWFISH，可以觸摸的光雕，2027/1/9–1/28、10:00–20:00，費用未公布；從薄野搭地鐵南北線 1 站。飯店旁的アカプラ與赤れんが庁舎也有點燈（16:30–22:00），大通會場 12/25 已結束。</span></div>
+      <div class="hintline"><span>💡</span><span><b>晚上加碼</b>——中島公園新會場 SNOWFISH<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E5%B3%B6%E5%85%AC%E5%9C%92" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：中島公園"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a>，可以觸摸的光雕，2027/1/9–1/28、10:00–20:00，費用未公布；從薄野搭地鐵南北線 1 站。飯店旁的アカプラ與赤れんが庁舎也有點燈（16:30–22:00），大通會場 12/25 已結束。</span></div>
       <div class="hintline"><span>💡</span><span><b>停車</b>——クロスホテル立體停車場不接受預約，高頂車位只有 19 個（訂房網站資料），SIENTA 屬高頂車，早點到。</span></div>
 
       <div class="stay">
@@ -964,22 +975,22 @@ section.plan-b{border-left-color:var(--sun-deep)}
           <li><span class="tt">先確認</span><span class="tx">12 月公布的營業時間，還車改 12:00<small>今季營業時間還沒公布；要 9:30 或更早開門才走這案，10:00 才開就走 B 案。Toyota 還車先從 11:30 改到 12:00。</small></span></li>
           <li><span class="tt">07:00</span><span class="tx">飯店早餐</span></li>
           <li><span class="tt">08:15</span><span class="tx">退房，從立體停車場取車<small>08:25 出發，到北廣島冬季抓 60 分（估）。</small></span></li>
-          <li><span class="tt">09:35</span><span class="tx">F Village Snow Park<small>エスコンフィールド旁，今季 12/5 開到 2 月（預定）。上一季 9:30–16:00，雪橇 2 小時 ¥1,000、Tubing 2 小時 ¥2,000（4 歲以上）；今季價格未公布。玩到 10:45。</small></span></li>
+          <li><span class="tt">09:35</span><span class="tx">F Village Snow Park<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%B5%B7%E9%81%93%E3%83%9C%E3%83%BC%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AFF%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：F Village"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>エスコンフィールド旁，今季 12/5 開到 2 月（預定）。上一季 9:30–16:00，雪橇 2 小時 ¥1,000、Tubing 2 小時 ¥2,000（4 歲以上）；今季價格未公布。玩到 10:45。</small></span></li>
           <li><span class="tt">10:55</span><span class="tx">出發往機場<small>北廣島 IC 上道央道，到還車店冬季抓 45 分（估）。</small></span></li>
           <li><span class="tt">11:40</span><span class="tx">機場附近加滿油</span></li>
-          <li><span class="tt">11:55</span><span class="tx">Toyota 新千歳空港ポプラ店還車<small>千歳市美々 758-137，0123-23-0100。還車檢查後搭免費接送巴士到航廈，約 9 分。</small></span></li>
-          <li><span class="tt">12:25</span><span class="tx">抵新千歳，國際線報到<small>CI131 14:40 起飛。</small></span></li>
+          <li><span class="tt">11:55</span><span class="tx">Toyota 新千歳空港ポプラ店還車<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%88%E3%83%A8%E3%82%BF%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%E3%83%9D%E3%83%97%E3%83%A9%E5%BA%97" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：トヨタレンタカー 新千歳空港ポプラ店"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>千歳市美々 758-137，0123-23-0100。還車檢查後搭免費接送巴士到航廈，約 9 分。</small></span></li>
+          <li><span class="tt">12:25</span><span class="tx">抵新千歳，國際線報到<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：新千歲機場國際線航廈"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>CI131 14:40 起飛。</small></span></li>
         </ul>
       </section>
       <section class="plan plan-b" aria-labelledby="d5-plan-b">
         <div class="plan-h" id="d5-plan-b"><span class="plan-tag">B 案</span><span class="vh">・</span><span class="plan-name">直接去機場</span><small>一般天氣，或小孩累了</small></div>
         <ul class="tl">
-          <li><span class="tt">07:30</span><span class="tx">飯店 hache 自助早餐（已含）<small>想吃海鮮丼就改二条市場（7:00 起），雪天帶小孩步行抓 20 分；狸小路買伴手禮。</small></span></li>
+          <li><span class="tt">07:30</span><span class="tx">飯店 hache 自助早餐（已含）<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%20%E4%BA%8C%E6%9D%A1%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：二条市場"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>二条市場</a><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8B%B8%E5%B0%8F%E8%B7%AF%E5%95%86%E5%BA%97%E8%A1%97" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：狸小路"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>狸小路</a><small>想吃海鮮丼就改二条市場（7:00 起），雪天帶小孩步行抓 20 分；狸小路買伴手禮。</small></span></li>
           <li><span class="tt">09:45</span><span class="tx">退房，從立體停車場取車出發<small>停車場 11:00 前要出庫。走道央道到新千歳空港 IC，約 50 km，冬季限速 50–80 km/h，抓 80 分，過路費約 ¥1,000（估）。最晚 9:55 開出去。</small></span></li>
           <li><span class="tt">11:15</span><span class="tx">機場附近加滿油<small>Toyota 要加滿油還車，沒加滿由店家換算油錢另收。</small></span></li>
-          <li><span class="tt">11:30</span><span class="tx">Toyota 新千歳空港ポプラ店還車<small>千歳市美々 758-137，<a href="tel:+81123230100">0123-23-0100</a>。預約還車 11:30。ETC 過路費還車時一起結清，還車檢查後搭免費接送巴士到航廈，約 9 分。</small></span></li>
-          <li><span class="tt">12:00</span><span class="tx">抵新千歳，國際線報到<small>CI131 14:40 起飛。</small></span></li>
-          <li><span class="tt">12:15</span><span class="tx">午餐：北海道拉麵道場<small>國內線 3F，各店約 9:00 起營業。連絡設施 3F 整修到 2027 年 6 月底，不能經 3F 往返兩個航廈，改走 2F 連絡通道（估）；哆啦A夢樂園與 Hello Kitty 樂園都已結束營業。13:15 前回國際線過安檢。</small></span></li>
+          <li><span class="tt">11:30</span><span class="tx">Toyota 新千歳空港ポプラ店還車<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%88%E3%83%A8%E3%82%BF%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%E3%83%9D%E3%83%97%E3%83%A9%E5%BA%97" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：トヨタレンタカー 新千歳空港ポプラ店"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>千歳市美々 758-137，<a href="tel:+81123230100">0123-23-0100</a>。預約還車 11:30。ETC 過路費還車時一起結清，還車檢查後搭免費接送巴士到航廈，約 9 分。</small></span></li>
+          <li><span class="tt">12:00</span><span class="tx">抵新千歳，國際線報到<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：新千歲機場國際線航廈"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>CI131 14:40 起飛。</small></span></li>
+          <li><span class="tt">12:15</span><span class="tx">午餐：北海道拉麵道場<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%B5%B7%E9%81%93%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E9%81%93%E5%A0%B4%20%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：北海道ラーメン道場"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a><small>國內線 3F，各店約 9:00 起營業。連絡設施 3F 整修到 2027 年 6 月底，不能經 3F 往返兩個航廈，改走 2F 連絡通道（估）；哆啦A夢樂園與 Hello Kitty 樂園都已結束營業。13:15 前回國際線過安檢。</small></span></li>
         </ul>
       </section>
       </div>
@@ -1057,10 +1068,8 @@ section.plan-b{border-left-color:var(--sun-deep)}
   <div class="tablebox"><table class="t-tix">
     <thead><tr><th>項目</th><th>大人</th><th>Angela<span class="th-age">（8 歲）</span></th><th>Patty<span class="th-age">（5 歲）</span></th><th>備註</th></tr></thead>
     <tbody>
-      <tr><td data-label="項目">昭和新山熊牧場</td><td data-label="大人" class="num">¥1,000</td><td data-label="Angela（8 歲）" class="num">¥500</td><td data-label="Patty（5 歲）" class="num">免費</td><td data-label="備註">8:30–16:30・餵食餅乾 ¥200・停車 ¥500</td></tr>
-      <tr><td data-label="項目">洞爺湖汽船（冬季周遊）</td><td data-label="大人" class="num">¥1,800</td><td data-label="Angela（8 歲）" class="num">¥900</td><td data-label="Patty（5 歲）" class="num">未列</td><td data-label="備註">9:00–16:00 每小時一班・45 分・不登島</td></tr>
       <tr><td data-label="項目">洞爺湖火山科學館</td><td data-label="大人" class="num">¥800</td><td data-label="Angela（8 歲）" class="num">¥400</td><td data-label="Patty（5 歲）" class="num">免費</td><td data-label="備註">10:00–16:00・週一休</td></tr>
-      <tr><td data-label="項目">サイロ雪上泛舟（Day 2 A 案）</td><td data-label="大人" class="num">¥2,000</td><td data-label="Angela（8 歲）" class="num">¥1,500</td><td data-label="Patty（5 歲）" class="num">¥1,500</td><td data-label="備註">約 10 分・10:00–15:30・不定休・今季最快 12 月底開場</td></tr>
+      <tr><td data-label="項目">サイロ雪上泛舟（Day 2 A 案）</td><td data-label="大人" class="num">¥2,000</td><td data-label="Angela（8 歲）" class="num">¥1,500</td><td data-label="Patty（5 歲）" class="num">¥1,500</td><td data-label="備註">約 10 分・10:00–15:30・不定休・今季預定 1/5 開始</td></tr>
       <tr><td data-label="項目">Rusutsu 纜車一日券（線上）</td><td data-label="大人" class="num">¥13,200</td><td data-label="Angela（8 歲）" class="num">¥6,400</td><td data-label="Patty（5 歲）" class="num">¥6,400</td><td data-label="備註">窗口價 ¥16,700／¥8,300・夜滑 ¥4,000／¥1,400</td></tr>
       <tr><td data-label="項目">Samurai Kids Park 一日券</td><td data-label="大人" class="num">¥2,600</td><td data-label="Angela（8 歲）" class="num">¥2,600</td><td data-label="Patty（5 歲）" class="num">¥2,600</td><td data-label="備註">9:00–16:00・陪同大人同價・只收非現金</td></tr>
       <tr><td data-label="項目">滑雪課</td><td data-label="大人" class="num"><small>私人 2h</small> ¥30,000</td><td data-label="Angela（8 歲）" class="num"><small>團體 2h</small> ¥8,000</td><td data-label="Patty（5 歲）" class="num"><small>Samurai Kids 2.5h</small> ¥18,000</td><td data-label="備註">私人團體 2–5 人 2h ¥37,000（日語）・英語私人 2h ¥51,000・不含纜車與雪具</td></tr>
@@ -1082,8 +1091,10 @@ section.plan-b{border-left-color:var(--sun-deep)}
     <thead><tr><th>路段</th><th>距離</th><th>一般路況</th><th>備註</th></tr></thead>
     <tbody>
       <tr><td data-label="路段">新千歳空港 → 洞爺湖溫泉</td><td data-label="距離" class="num">約 110 km</td><td data-label="一般路況" class="num">1.5 小時</td><td data-label="備註">道央道，過路費約 ¥3,100</td></tr>
-      <tr><td data-label="路段">洞爺湖溫泉 → 昭和新山</td><td data-label="距離" class="num">約 7 km</td><td data-label="一般路況" class="num">10 分</td><td data-label="備註">熊牧場・有珠山纜車同一區</td></tr>
-      <tr><td data-label="路段">洞爺湖溫泉 → サイロ展望台</td><td data-label="距離" class="num">約 7 km</td><td data-label="一般路況" class="num">10–15 分（估）</td><td data-label="備註">國道 230・往留壽都順路</td></tr>
+      <tr><td data-label="路段">洞爺湖溫泉 → レークヒル・ファーム</td><td data-label="距離" class="num">約 9 km</td><td data-label="一般路況" class="num">20 分（冬・估）</td><td data-label="備註">道道 2 號接國道 230</td></tr>
+      <tr><td data-label="路段">レークヒル・ファーム → サイロ展望台</td><td data-label="距離" class="num">約 2 km</td><td data-label="一般路況" class="num">5 分（估）</td><td data-label="備註">國道 230・往留壽都順路</td></tr>
+      <tr><td data-label="路段">サイロ展望台 → 浮見堂公園</td><td data-label="距離" class="num">約 5 km</td><td data-label="一般路況" class="num">15 分（冬・估）</td><td data-label="備註">國道 230 轉道道 285 號下到湖邊</td></tr>
+      <tr><td data-label="路段">浮見堂公園 → Rusutsu</td><td data-label="距離" class="num">約 20 km</td><td data-label="一般路況" class="num">40 分（冬・估）</td><td data-label="備註">道道 66 號接國道 230</td></tr>
       <tr><td data-label="路段">洞爺湖溫泉 → Rusutsu</td><td data-label="距離" class="num">30 km</td><td data-label="一般路況" class="num">40–50 分（冬）</td><td data-label="備註">道道 2 號接國道 230・中途無商店</td></tr>
       <tr><td data-label="路段">Rusutsu → 札幌市區</td><td data-label="距離" class="num">約 80 km</td><td data-label="一般路況" class="num">90 分</td><td data-label="備註">國道 230 中山峠，經定山溪</td></tr>
       <tr><td data-label="路段">Rusutsu → 小樽（A 案）</td><td data-label="距離" class="num">約 85 km</td><td data-label="一般路況" class="num">1 小時 50 分</td><td data-label="備註">國道 230・276 經倶知安轉 393 翻毛無峠；預防性通行規制路段，出發前查</td></tr>
@@ -1109,13 +1120,13 @@ section.plan-b{border-left-color:var(--sun-deep)}
 
   <div class="todo" data-key="lesson" data-from="2026-10-01"><label><input type="checkbox"><div><div class="t-title">10 月上旬：訂 1/22 上午的滑雪課</div><div class="t-body">Rusutsu 滑雪學校官網已開放 2026-27 預約。Patty 走 <b>Samurai Kids</b>（4–7 歲、英語、2.5 小時 ¥18,000，須已完成如廁訓練）；Angela 走一般團體班（7 歲以上、日語、2 小時 ¥8,000）。兩人同班的私人團體課 2 小時 ¥37,000 是日語授課；要英語就訂英語私人課，14:00–16:00 ¥51,000 或 9:30–12:30 ¥61,000。</div></div></label></div>
 
-  <div class="todo" data-key="usuzan" data-from="2026-11-01"><label><input type="checkbox"><div><div class="t-title">11 月：查有珠山纜車 2027 年 1 月的檢修日</div><div class="t-body">近五年有四年在 1 月中下旬停駛（2026 年是 1/12–1/31）。若 1/21 有開，往復大人 ¥2,000、小學生 ¥1,000，可取代汽船排在 13:00。</div></div></label></div>
-
   <div class="todo" data-key="crab" data-from="2026-11-20"><label><input type="checkbox"><div><div class="t-title">11/20–11/23：訂 1/23 晚上的雪場蟹吃到飽</div><div class="t-body"><b>難陀</b>只開放 2 個月內訂位，約 11/23 才能訂 1/23，網路申請制要等店家確認；<b>HARBOR</b> 約 11/20 開放；<b>えびかに合戦</b> Hotpepper 月曆開到 1 月時即可訂，週六晚 18:00 四人。</div></div></label></div>
 
   <div class="todo" data-key="rental" data-from="2026-11-21"><label><input type="checkbox"><div><div class="t-title">11 月下旬：Rusutsu 雪具線上申請</div><div class="t-body">兒童全套（板、靴、杖、雪衣、安全帽、手套、風鏡）1 日 ¥17,300；大人雪具組 ¥10,800，雪衣另 ¥7,800。線上申請 11 月下旬開放，比現場便宜。</div></div></label></div>
 
-  <div class="todo" data-key="recheck" data-from="2026-12-25"><label><input type="checkbox"><div><div class="t-title">12 月底：再查四個今季還沒公布的時間</div><div class="t-body">サイロ展望台雪遊廣場開場了沒（Day 2 A 案）、有珠山纜車 1 月檢修日、F Village Snow Park 營業時間（Day 5 A 案要 9:30 開門）、小樽水族館企鵝雪中散步場次。</div></div></label></div>
+  <div class="todo" data-key="recheck" data-from="2026-12-25"><label><input type="checkbox"><div><div class="t-title">12 月底：再查三個今季還沒確定的時間</div><div class="t-body">F Village Snow Park 營業時間（Day 5 A 案要 9:30 開門）、小樽水族館企鵝雪中散步場次、サイロ雪上泛舟有沒有照預定 1/5 開（Day 2 A 案）。有珠山纜車已確認 1/12–3/7 停駛。</div></div></label></div>
+
+  <div class="todo" data-key="lakehill" data-from="2027-01-10"><label><input type="checkbox"><div><div class="t-title">1/10 起：確認 Lake Hill Farm 咖啡廳有供餐</div><div class="t-body">1/21 午餐排在這裡。2022–23 年冬天咖啡廳曾在 1/4–2/28 停開、只賣冰淇淋，今季公告在 12/13 還查不到。看<a href="https://www.lake-hill.com/" target="_blank" rel="noopener">官網</a>公告或打 0142-83-3376（9:00–17:00）；沒供餐就改吃サイロ展望台 2F 餐廳（11:30–13:30，有團體包場時不對外，0142-87-2221）。</div></div></label></div>
 
   <div class="todo" data-key="lift"><label><input type="checkbox"><div><div class="t-title">出發前：線上買 1/22 纜車一日券</div><div class="t-body">大人線上 ¥13,200、窗口 ¥16,700。小孩若只玩雪樂園與上課不一定需要纜車票，先問滑雪學校。</div></div></label></div>
 
@@ -1134,7 +1145,7 @@ section.plan-b{border-left-color:var(--sun-deep)}
     <label data-key="road"><input type="checkbox"><span><b>每天出發前</b>——查道央道與國道 230 即時路況（NEXCO 東日本 iHighway）；1/21 離開洞爺湖前加滿油。</span></label>
     <label data-key="d5road"><input type="checkbox"><span><b>1/23 晚</b>——查道央道 1/24 早上的路況與降雪；大雪就 8:10 出發改走國道 36 號，還車前記得加滿油。</span></label>
     <label data-key="tax"><input type="checkbox"><span><b>現場付款</b>——乃の風與 Rusutsu 的入湯稅與宿泊稅、札幌宿泊稅，都在櫃台現場付。</span></label>
-    <label data-key="snowpark"><input type="checkbox"><span><b>選配</b>——Snow Park Toya（月浦，前一天 17:00 前預約）與サイロ展望台雪遊廣場 2026-27 季日程 11 月後再看，1/21 中午若想玩雪可替換汽船。（Snow Park Toya 在 11/14 查不到官方頁，訂之前再確認。）</span></label>
+    <label data-key="snowpark"><input type="checkbox"><span><b>選配</b>——Snow Park Toya（月浦，前一天 17:00 前預約）與サイロ展望台雪遊廣場（今季雪上泛舟預定 1/5 開始）：1/21 想玩雪，就排在午餐後サイロ展望台那一站。（Snow Park Toya 在 11/14 查不到官方頁，訂之前再確認。）</span></label>
   </div>
 </section>
 
@@ -1154,7 +1165,7 @@ section.plan-b{border-left-color:var(--sun-deep)}
   }
   var routes = {
     d1: dir('新千歳空港 国際線ターミナル', 'ザ レイクビューTOYA 乃の風リゾート'),
-    d2: dir('ザ レイクビューTOYA 乃の風リゾート', 'ルスツリゾートホテル＆コンベンション', ['昭和新山熊牧場', 'わかさいも本舗 洞爺湖本店', '洞爺湖汽船 洞爺湖温泉乗り場']),
+    d2: dir('ザ レイクビューTOYA 乃の風リゾート', 'ルスツリゾートホテル＆コンベンション', ['レークヒル・ファーム', 'サイロ展望台', '浮見堂公園']),
     d4: dir('ルスツリゾートホテル＆コンベンション', 'クロスホテル札幌', ['白い恋人パーク']),
     d4a: dir('ルスツリゾートホテル＆コンベンション', 'クロスホテル札幌', ['おたる水族館', '小樽運河']),
     d4b: dir('ルスツリゾートホテル＆コンベンション', 'クロスホテル札幌', ['白い恋人パーク']),
