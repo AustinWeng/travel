@@ -70,9 +70,8 @@ h1{font-size:clamp(26px,6vw,38px); font-weight:800; letter-spacing:.01em; margin
 .fact b{color:var(--ink); font-weight:650; font-variant-numeric:tabular-nums}
 
 /* ---------- flight ---------- */
-.flights{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:20px 0 0}
-@media (max-width:560px){.flights{grid-template-columns:1fr}}
-.flight{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; box-shadow:var(--shadow)}
+.flights{display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 0}
+.flight{flex:1 1 300px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; box-shadow:var(--shadow)}
 .flight .tag{font-size:11px; letter-spacing:.14em; color:var(--ink-faint); font-weight:700}
 .flight .no{font-weight:800; font-size:17px; margin-top:2px}
 .flight .route{display:flex; align-items:baseline; gap:10px; margin-top:6px; font-variant-numeric:tabular-nums}
