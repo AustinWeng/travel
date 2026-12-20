@@ -2,11 +2,10 @@
 (function () {
   const map = document.getElementById('geomap');
   const all = selector => Array.from(map.querySelectorAll(selector));
-  const state = {day:'0', lake:'a', lunch:'water', resort:'ski', pass:'a', city:'b4', view:'road', back:'b'};
+  const state = {day:'0', lake:'a', lunch:'water', resort:'ski', city:'b4', view:'road', back:'b'};
   const choices = all('[data-pick]');
   const layers = all('[data-when]');
   const lines = all('[data-line]');
-  const labels = all('[data-point]');
   const panels = all('[data-card]');
   const announcement = map.querySelector('[role="status"]');
   const active = token => token.split(' ').some(value => visible.has(value));
@@ -34,31 +33,19 @@
   function render() {
     const day = state.day;
     const tour = ['all', 'd1', state.lake === 'a' ? 'normal' : state.lunch,
-      state.resort, state.pass === 'a' ? 'a' : state.city, state.back === 'a' ? 'fv' : 'd5'][Number(day)];
+      state.resort, state.city, state.back === 'a' ? 'fv' : 'd5'][Number(day)];
     zoom(day);
-    const city = day === '4' && state.pass === 'b';
-    const focus = city && state.view === 'city';
+    const focus = day === '4' && state.view === 'city';
     const frame = ['region','region','lake','resort',focus ? state.city : 'pass','region'][Number(day)];
     visible = new Set(['day'+day, 'map-'+frame, tour]);
     if (day === '2' && state.lake === 'b') visible.add('lunch');
-    if (city) visible.add('city');
-    if (day === '4' && !focus) visible.add(city ? 'direct' : 'otaru');
-    if (focus) visible.add(state.city === 'b4' ? 'pedestrian' : 'park');
-    const main = {all:['d1','d2','a','d5'], water:['snow'], ski:['rail','walk'],
-      indoor:[], otaru:['a'], direct:['b'], park:['drive'], pedestrian:['walk']};
-    const key = day !== '4' ? tour : focus ? (state.city === 'b4' ? 'pedestrian' : 'park') : city ? 'direct' : 'otaru';
-    const selected = main[key] || [key];
-    const other = {all:'b',otaru:'b',direct:'a'}[key];
+    const routes = {all:['d1','d2','b','d5'], water:['snow'], ski:['rail','walk'],
+      indoor:[], pass:['b'], b1:['drive'], b2:['drive'], b3:['drive'], b4:['walk']};
+    const selected = routes[frame === 'pass' ? frame : tour] || [tour];
 
     choices.forEach(el => el.setAttribute('aria-pressed', String(state[el.dataset.pick] === el.value)));
     layers.forEach(el => el.toggleAttribute('hidden', !active(el.dataset.when)));
-    lines.forEach(el => {
-      const route = el.dataset.line;
-      const dim = route === other;
-      el.toggleAttribute('hidden', !dim && !selected.includes(route));
-      el.classList.toggle('gm-alt', dim);
-    });
-    labels.forEach(el => el.classList.toggle('gm-muted', !active(el.dataset.point)));
+    lines.forEach(el => el.toggleAttribute('hidden', !selected.includes(el.dataset.line)));
     panels.forEach(el => { el.hidden = el.dataset.card !== tour; });
     const card = panels.find(el => el.dataset.card === tour);
     const heading = card.querySelector('h3').textContent;
@@ -72,10 +59,9 @@
     const pick = button.dataset.pick;
     state[pick] = button.value;
     if (pick === 'city') state.view = 'city';
-    if (pick === 'pass') state.view = 'road';
     render();
   }));
-  // 原頁的 13 條路線在頁尾設定完成後才能取用。
+  // 每日行程的導航連結在頁尾設定完成後才能取用。
   function init() {
     all('[data-trip-link]').forEach(link => {
       const id = link.dataset.tripLink;

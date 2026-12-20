@@ -1,6 +1,6 @@
 """北海道地圖限定檢查：生成同步、共用幾何、對比、可選 baseline 保護。
 
-python3 scripts/check_hokkaido_map.py --baseline /path/to/index.baseline.html
+--baseline 指定執行 gen_hokkaido_map.py --update 前的手帖副本。
 瀏覽器的尺寸、字型、鍵盤與視覺驗收另由 fresh context 執行。
 """
 
@@ -36,6 +36,7 @@ def main():
     parser.add_argument("--baseline", type=Path)
     args = parser.parse_args()
     html = PAGE.read_text()
+    assert html.count(START) == html.count(END) == 1
     with tempfile.TemporaryDirectory(prefix="hokkaido-map-check-") as tmp:
         output = Path(tmp) / "map.html"
         subprocess.run([sys.executable, str(GEN), "--output", str(output)], check=True)
@@ -60,10 +61,10 @@ def main():
     frames = re.findall(r'class="gm-frame gm-map-([a-z0-9]+)"', embedded)
     assert len(frames) == len(svgs) == 8
     routes = {
-        "region": {"d1", "d2", "a", "b", "d5", "fv"},
+        "region": {"d1", "d2", "b", "d5", "fv"},
         "lake": {"normal", "snow", "sairo"},
         "resort": {"walk", "rail"},
-        "pass": {"a", "b"},
+        "pass": {"b"},
         "b1": {"drive"},
         "b2": {"drive"},
         "b3": {"drive"},
@@ -101,16 +102,38 @@ def main():
         assert link in ids, link
     assert re.findall(r'data-pick="day" value="(\d)"', embedded) == list("012345")
     assert re.findall(r'class="gm-day-link" href="#day(\d)"', embedded) == list("12345")
+    city = ["b1", "b2", "b3", "b4"]
     cards = re.findall(r'data-card="(\w+)"', embedded)
-    assert len(cards) == len(set(cards)) == 14
+    prior_days = ["all", "d1", "normal", "water", "sairo", "ski", "indoor"]
+    assert cards == [*prior_days, *city, "d5", "fv"]
+    assert re.findall(r'data-pick="city" value="(\w+)"', embedded) == city
+    assert 'data-pick="city" value="b4" aria-pressed="true"' in embedded
+    assert re.findall(r'data-pick="view" value="(\w+)"', embedded) == ["road", "city"]
+    assert 'data-pick="pass"' not in embedded and "gm-alt" not in embedded
+    assert not re.search(
+        r"小樽|おたる水族館|毛無峠|札樽道|d4as?\b|d4-plan-a|兩座山口", html
+    )
     nav = re.findall(r'data-trip-link="(\w+)"', embedded)
     base = re.findall(r'class="maplink" data-route="(\w+)"', html)
-    assert len(base) == 13 and set(nav) == set(base) | {"fv"}
+    assert len(base) == len(set(base)) == 11
+    assert len(nav) == len(set(nav)) == 12 and set(nav) == set(base) | {"fv"}
     assert all(re.search(rf"\b{key}: dir\(", html) for key in base)
-    assert embedded.count("<span>18:30</span>耀い（已付，待店家確認）") == 5
+    dinner = "<span>18:30</span>耀い（已付，待店家確認）"
+    assert embedded.count(dinner) == 4
+    for key, route in zip(city, ["d4b", "d4b2", "d4b3", "d4b4"]):
+        card = embedded.split(f'data-card="{key}"', 1)[1].split('class="gm-more"', 1)[0]
+        assert f'data-trip-link="{route}" href="#d4-{key}"' in card
+        drive = re.search(rf"\b{route}: dir\(([^\n]+)\)", html)[1]
+        assert "道の駅 望羊中山" in drive and "クロスホテル札幌" in drive
+        assert "<span>10:45</span>望羊中山休息" in card
+        assert dinner in card
+        assert "07:30" in card and "中山峠" in card
+    assert 'data-trip-link="d4b4walk" href="#d4-b4"' in embedded
     assert "氷雪の門" not in html and "d4hyosetsu" not in html
     walk = re.search(r"d4b4walk: dir\(([^\n]+)\)", html)[1]
-    assert all(term in walk for term in ("耀い", "AOAO SAPPORO", "walking"))
+    via = "['AOAO SAPPORO', '43.057566,141.355130']"
+    assert all(term in walk for term in ("クロスホテル札幌", "耀い", via, "walking"))
+    assert "狸小路二丁目" in embedded
     assert "耀い<small>大通 BISSE 3F</small>" in embedded
     assert "單軌" in embedded and "犬橇集合區" in embedded and "泛舟集合區" in embedded
     assert not re.search(
@@ -118,7 +141,7 @@ def main():
         embedded,
         re.IGNORECASE,
     )
-    print("PASS 五日錨點、13 組行程、14 條導航及離線圖層")
+    print("PASS 五日錨點、12 組行程、12 條導航及離線圖層")
     # 直接取頁面 token，不複製配色到測試中。
     palettes = re.findall(r"(?<!\w)#geomap\s*\{([^}]*--gm-ocean[^}]*)\}", html)
     assert len(palettes) == 3, "需含 light、system dark、explicit dark"
@@ -146,34 +169,18 @@ def main():
         "prefers-reduced-motion:reduce" in html
         and "html:has(#geomap){scroll-behavior:auto}" in html
     )
+    for value in ("110 km", "36 km", "80 km", "50 km", "280 km"):
+        assert value in embedded, value
     if args.baseline:
-        baseline = args.baseline.read_text()
-        marker = '<article class="day" id="day1">'
-        old_tail = baseline[baseline.index(marker) :]
-        new_tail = html[html.index(marker) :]
-        assert old_tail == new_tail, "day1 之後內容有變"
-
-        def outside_map(text):
-            text = re.sub(
-                r"/\* 北海道地圖專屬.*?(?=/\* ---------- day card)",
-                "",
-                text,
-                flags=re.DOTALL,
-            )
-            return re.sub(
-                r'<section id="geomap".*?</section>', "", text, flags=re.DOTALL
-            )
-
-        # 舊手帖漏計還車當天。基準僅容許這一行里程摘要及地圖區更新。
-        prior = outside_map(baseline).replace(
-            "自駕 3 天 <b>約 240 km</b>（小樽案約 275 km）",
-            "自駕 4 天 <b>約 280 km</b>（小樽案約 320 km）",
-        )
-        assert prior == outside_map(html), "地圖與自駕摘要以外有變"
-        for value in ("110 km", "36 km", "80 km", "125 km", "50 km"):
-            assert value in embedded, value
-        print("PASS 全部日程、訂單與原導航逐位元未變，地圖及自駕摘要以外無差異")
-        print("day1-end SHA256:", hashlib.sha256(new_tail.encode()).hexdigest())
+        baseline = args.baseline.read_bytes()
+        current = PAGE.read_bytes()
+        start, end = START.encode(), END.encode()
+        assert baseline.count(start) == baseline.count(end) == 1
+        assert baseline.split(start)[0] == current.split(start)[0], "地圖前的內容有變"
+        new_tail = current.split(end)[1]
+        assert baseline.split(end)[1] == new_tail, "地圖後的內容有變"
+        print("PASS 除自動生成的地圖區塊外，全部日程、訂單與導航逐位元未變")
+        print("map-end 至頁尾 SHA256:", hashlib.sha256(new_tail).hexdigest())
 
 
 if __name__ == "__main__":
