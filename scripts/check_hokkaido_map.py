@@ -107,8 +107,11 @@ def main():
     base = re.findall(r'class="maplink" data-route="(\w+)"', html)
     assert len(base) == 13 and set(nav) == set(base) | {"fv"}
     assert all(re.search(rf"\b{key}: dir\(", html) for key in base)
-    assert embedded.count("氷雪の門（待訂）") == 5
-    assert embedded.count("<span>19:00</span>氷雪の門") == 5
+    assert embedded.count("<span>18:30</span>耀い（已付，待店家確認）") == 5
+    assert "氷雪の門" not in html and "d4hyosetsu" not in html
+    walk = re.search(r"d4b4walk: dir\(([^\n]+)\)", html)[1]
+    assert all(term in walk for term in ("耀い", "AOAO SAPPORO", "walking"))
+    assert "耀い<small>大通 BISSE 3F</small>" in embedded
     assert "單軌" in embedded and "犬橇集合區" in embedded and "泛舟集合區" in embedded
     assert not re.search(
         r"<(?:iframe|img|link)\b|<script[^>]+src=|\bfetch\(|XMLHttpRequest",
