@@ -15,7 +15,7 @@ DAYS = [
     ("新千歲到洞爺湖", "道央道・住乃の風 1 晚"),
     ("洞爺湖西岸到留壽都", "沿湖停靠・住度假村 2 晚"),
     ("留壽都度假村", "全家滑雪・當天不開車"),
-    ("小樽或直達札幌", "早上看路況選線・札幌 1 晚"),
+    ("留壽都到札幌", "經中山峠・札幌 1 晚"),
     ("札幌到新千歲", "還車後搭接駁車到航廈"),
 ]
 
@@ -30,7 +30,7 @@ SNOW = [
     ("10:45", "火山科學館"),
     ("11:50", "Lake Hill Farm 冰淇淋"),
 ]
-D4_NOTE = "07:30 先查兩座山口的路況。兩條路都不宜通行時，留在度假村等候。"
+D4_NOTE = "07:30 查國道 230 中山峠路況。若有通行管制或暴風雪，先留在度假村等候。"
 # 名稱、車程、依序停靠、導航入口、提醒、詳細行程錨點
 CARDS = {
     "d1": (
@@ -117,23 +117,6 @@ CARDS = {
         "若只有纜車停駛，預約的兩項體驗仍開放，12:20 照原計畫搭單軌。",
         "d3-plan-b",
     ),
-    "a": (
-        "經小樽看企鵝",
-        "經小樽約 125 km・去程預留 2.5 小時",
-        [
-            ("09:00", "留壽都退房出發"),
-            ("11:30", "小樽水族館"),
-            ("12:40", "企鵝雪中散步"),
-            ("14:50", "運河或堺町通擇一"),
-            ("15:45", "走札樽道回札幌"),
-            ("17:30", "入住札幌飯店"),
-            TO_BISSE,
-            DINNER,
-        ],
-        [("d4a", "經小樽運河"), ("d4as", "經堺町通")],
-        D4_NOTE,
-        "d4-plan-a",
-    ),
     "b1": (
         "白色戀人公園",
         "中山峠進札幌・市區到公園約 25 分",
@@ -188,12 +171,12 @@ CARDS = {
         + [
             ("12:30", "札幌湯咖哩"),
             ("14:30", "飯店停車、寄行李"),
-            ("15:30", "步行到 AOAO"),
+            ("15:30", "AOAO SAPPORO 入館"),
             ("17:45", "狸小路二丁目"),
             ("18:00", "從狸小路往北回大通 BISSE"),
             DINNER,
         ],
-        [("d4b4", "開車到飯店"), ("d4b4walk", "步行經 AOAO 到耀い")],
+        [("d4b4", "開車到飯店"), ("d4b4walk", "步行經 AOAO、狸小路到耀い")],
         D4_NOTE,
         "d4-b4",
     ),
@@ -275,9 +258,6 @@ def chooser():
             "day3",
         ),
         controls(
-            "pass", "前往札幌", [("a", "A　繞小樽"), ("b", "B　直達札幌")], "day4"
-        ),
-        controls(
             "city",
             "札幌下午行程",
             [
@@ -286,7 +266,7 @@ def chooser():
                 ("b3", "B3<small>円山</small>"),
                 ("b4", "B4<small>AOAO</small>"),
             ],
-            "city",
+            "day4",
             "b4",
         ),
         controls(
@@ -339,7 +319,7 @@ def card(key):
     return "\n".join(items + ["        </div>", "      </div>"])
 
 
-# 點名、標籤位置、名稱、顯示條件、強調條件。標籤採 HTML 保持小螢幕字級。
+# 點名、標籤位置、名稱、顯示條件。標籤採 HTML 保持小螢幕字級。
 PINS = {
     "region": [
         ("cts", "top", "新千歲機場", "all"),
@@ -347,9 +327,8 @@ PINS = {
         ("cts", "return", "新千歲還車", "d5 fv"),
         ("toya", "right", "洞爺湖", "all d1"),
         ("rusutsu", "left", "留壽都|連住兩晚", "all"),
-        ("otaru", "left", "小樽", "all"),
         ("sapporo", "left", "札幌", "all d5 fv"),
-        ("nakayama", "right", "中山峠", "all", "direct"),
+        ("nakayama", "right", "中山峠", "all"),
         ("fv", "right", "F Village", "fv"),
     ],
     "lake": [
@@ -370,11 +349,7 @@ PINS = {
     ],
     "pass": [
         ("start", "right", "留壽都"),
-        ("k", "left", "倶知安", "", "otaru"),
-        ("aka", "left", "赤井川", "", "otaru"),
-        ("aqua", "left", "小樽水族館", "", "otaru"),
-        ("otaru", "right", "小樽", "", "otaru"),
-        ("nakayama", "bottom", "中山峠", "", "direct"),
+        ("nakayama", "bottom", "中山峠"),
         ("sapporo", "left", "札幌"),
     ],
     "b1": [("park", "top", "白色戀人公園"), ("hotel", "top", "札幌飯店")],
@@ -389,24 +364,21 @@ PINS = {
 }
 
 
-def pin(data, name, side, text, show="", highlight=""):
+def pin(data, name, side, text, show=""):
     x, y = data["points"][name]
     assert 0 <= x <= 460 and 0 <= y <= 390
     attrs = when(show) if show else ""
-    if highlight:
-        attrs += f' data-point="{highlight}"'
-    cls = " gm-muted" if highlight else ""
     label, _, note = text.partition("|")
     extra = f"<small>{note}</small>" if note else ""
     return (
-        f'        <span class="gm-label gm-{side}{cls}" data-xy="{x},{y}" style="left:{x / 4.6:.3f}%;top:{y / 3.9:.3f}%"{attrs}>'
+        f'        <span class="gm-label gm-{side}" data-xy="{x},{y}" style="left:{x / 4.6:.3f}%;top:{y / 3.9:.3f}%"{attrs}>'
         f"<b>{label}{extra}</b></span>"
     )
 
 
 def frame(name, data, island):
     desc = (
-        "道央五日路線，新千歲、洞爺湖、留壽都、小樽或中山峠、札幌"
+        "道央五日路線，新千歲、洞爺湖、留壽都、中山峠、札幌"
         if name == "region"
         else "當日路線"
     )
@@ -423,10 +395,9 @@ def frame(name, data, island):
             rows.append(f'            <path class="gm-{layer}" d="{data[layer]}"/>')
     rows.append("          </g>")
     for route, path in data["routes"].items():
-        alt = " gm-alt" if route == "b" else ""
-        hidden = "" if route in ["d1", "d2", "a", "b", "d5"] else ' hidden="hidden"'
+        hidden = "" if route in ["d1", "d2", "b", "d5"] else ' hidden="hidden"'
         rows.append(
-            f'          <path class="gm-route gm-route-{route}{alt}" data-line="{route}" d="{path}"{hidden}/>'
+            f'          <path class="gm-route gm-route-{route}" data-line="{route}" d="{path}"{hidden}/>'
         )
     rows.append("        </svg>")
     if "rect" in data:
@@ -446,12 +417,6 @@ def frame(name, data, island):
         )
     if name == "resort":
         rows.append('        <span class="gm-orient">西山側在上・場區示意</span>')
-    if name == "region":
-        rows.append(
-            '        <span class="gm-legend" data-when="all"><i></i>小樽線<em></em>中山峠線</span>'
-        )
-    if name == "pass":
-        rows.append('        <span class="gm-legend"><em></em>另一條路線</span>')
     if name in ["b1", "b2", "b3", "b4"]:
         mode = "飯店出發步行" if name == "b4" else "景點開車回飯店"
         rows.append(f'        <span class="gm-legend">{mode}</span>')
@@ -481,7 +446,7 @@ def render():
             "view",
             "地圖範圍",
             [("road", "看中山峠路線"), ("city", "看下午動線")],
-            "city",
+            "day4",
         ),
         "    </div>",
         '    <div class="gm-copy">',
@@ -497,7 +462,7 @@ def render():
             '<a href="https://github.com/dataofjapan/land">dataofjapan</a>、'
             '<a href="https://openfreemap.org/">OpenFreeMap</a>、<a href="https://openmaptiles.org/">© OpenMapTiles</a>、'
             '<a href="https://project-osrm.org/">OSRM</a>、<a href="https://rusutsu.com/">留壽都度假村</a>。'
-            "以手帖各段里程相加，第二天走湖畔、第五天直接還車，經中山峠約 280 km，經小樽約 320 km，未計市區繞行。圖上路線為示意，實際行駛以當日路況與導航為準。</p></details>"
+            "以手帖各段里程相加，第二天走湖畔、第五天直接還車，全程經中山峠約 280 km，未計市區繞行。圖上路線為示意，實際行駛以當日路況與導航為準。</p></details>"
         ),
         '      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>',
         '    <span class="vh" role="status" aria-live="polite"></span>',
