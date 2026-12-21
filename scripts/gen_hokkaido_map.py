@@ -28,7 +28,15 @@ DINNER = [
     ("19:30", "耀い（已確認，已付款）"),
     ("21:10", "用餐結束（100 分鐘）"),
 ]
-PASS = [("10:00", "留壽都退房出發"), ("10:45", "望羊中山休息")]
+PASS = [("10:00", "留壽都退房出發"), ("10:45", "望羊中山休息，晴天拍羊蹄山")]
+LAKE = [
+    ("10:30", "乃の風退房"),
+    ("11:00", "Lake Hill Farm 冰淇淋"),
+    ("11:30", "SAIRO 展望台"),
+    ("12:30", "浮見堂公園"),
+    ("13:15", "水之驛 TSUDOU 午餐"),
+]
+TO_LUNCH = ("d2", "沿湖到水之驛")
 SNOW = [
     ("10:30", "乃の風退房"),
     ("10:45", "火山科學館"),
@@ -53,18 +61,25 @@ CARDS = {
     ),
     "normal": (
         "沿洞爺湖西岸北上",
-        "約 36 km・各段車程合計約 85 分",
-        [
-            ("10:30", "乃の風退房"),
-            ("11:00", "Lake Hill Farm 冰淇淋"),
-            ("11:30", "SAIRO 展望台"),
-            ("12:30", "浮見堂公園"),
-            ("13:15", "水之驛 TSUDOU 午餐"),
-            ("15:00", "留壽都本館入住"),
-        ],
-        [("d2", "沿湖到水之驛"), ("d2end", "水之驛到留壽都")],
+        "午餐後直達・約 36 km・車程共約 85 分",
+        LAKE + [("15:00", "留壽都本館入住")],
+        [TO_LUNCH, ("d2end", "水之驛到留壽都")],
         "14:20 從水之驛出發，往留壽都還有約 19 km，預留 40 分鐘。",
         "d2-plan-a",
+    ),
+    "makkari": (
+        "晴天去真狩拍羊蹄山",
+        "水之驛起約 32 km・午餐時看即時影像",
+        LAKE
+        + [
+            ("14:20", "水之驛出發"),
+            ("15:00", "預計抵達真狩，拍羊蹄山"),
+            ("15:25", "最晚離開真狩，折返留壽都"),
+            ("15:50", "預計抵達留壽都本館"),
+        ],
+        [TO_LUNCH, ("d2makkari", "水之驛經真狩到留壽都")],
+        "若山頂不清楚、行程延誤或路況轉差，略過真狩，安全時直達飯店。隔天的犬橇和雪上泛舟須在 17:00 前預約付款。",
+        "d2-makkari",
     ),
     "water": (
         "雪天・水之驛午餐",
@@ -250,6 +265,12 @@ def chooser():
             "lake", "洞爺湖方案", [("a", "A　湖畔散步"), ("b", "B　雪天備案")], "day2"
         ),
         controls(
+            "afternoon",
+            "水之驛午餐後的路線",
+            [("normal", "直達留壽都"), ("makkari", "晴天去真狩拍羊蹄山")],
+            "normal makkari",
+        ),
+        controls(
             "lunch",
             "雪天午餐",
             [("water", "水之驛午餐"), ("sairo", "展望台午餐")],
@@ -319,7 +340,8 @@ def card(key):
         items.append(
             f'          <a class="gm-go" {link}>{name}<span aria-hidden="true"> ↗</span></a>'
         )
-    items.append(f'          <a class="gm-more" href="#{anchor}">查看詳細行程</a>')
+    more = "看即時影像與詳細行程" if key == "makkari" else "查看詳細行程"
+    items.append(f'          <a class="gm-more" href="#{anchor}">{more}</a>')
     return "\n".join(items + ["        </div>", "      </div>"])
 
 
@@ -342,6 +364,12 @@ PINS = {
         ("sairo", "left", "SAIRO 展望台", "normal sairo"),
         ("park", "right", "浮見堂公園", "normal"),
         ("lunch", "upper", "水之驛", "normal water"),
+    ],
+    "makkari": [
+        ("lunch", "left", "水之驛|14:20 出發"),
+        ("makkari", "left", "真狩|15:00–15:25"),
+        ("hotel", "right", "留壽都|約 15:50"),
+        ("yotei", "left", "羊蹄山"),
     ],
     "resort": [
         ("ski", "right", "西山滑雪區", "ski"),
@@ -374,8 +402,9 @@ def pin(data, name, side, text, show=""):
     attrs = when(show) if show else ""
     label, _, note = text.partition("|")
     extra = f"<small>{note}</small>" if note else ""
+    marker = " gm-peak" if name == "yotei" else ""
     return (
-        f'        <span class="gm-label gm-{side}" data-xy="{x},{y}" style="left:{x / 4.6:.3f}%;top:{y / 3.9:.3f}%"{attrs}>'
+        f'        <span class="gm-label gm-{side}{marker}" data-xy="{x},{y}" style="left:{x / 4.6:.3f}%;top:{y / 3.9:.3f}%"{attrs}>'
         f"<b>{label}{extra}</b></span>"
     )
 
@@ -419,6 +448,8 @@ def frame(name, data, island):
         rows.append(
             '        <span class="gm-north">往留壽都</span><span class="gm-lake-name">洞爺湖</span>'
         )
+    if name == "makkari":
+        rows.append('        <span class="gm-orient">午餐後路線・北向上</span>')
     if name == "resort":
         rows.append('        <span class="gm-orient">西山側在上・場區示意</span>')
     if name in ["b1", "b2", "b3", "b4"]:
@@ -433,6 +464,7 @@ def render():
     layers = {
         "region": read("region"),
         "lake": local["d2"],
+        "makkari": read("makkari"),
         "resort": local["d3"],
         "pass": day4,
         **read("sapporo"),
@@ -466,7 +498,7 @@ def render():
             '<a href="https://github.com/dataofjapan/land">dataofjapan</a>、'
             '<a href="https://openfreemap.org/">OpenFreeMap</a>、<a href="https://openmaptiles.org/">© OpenMapTiles</a>、'
             '<a href="https://project-osrm.org/">OSRM</a>、<a href="https://rusutsu.com/">留壽都度假村</a>。'
-            "以手帖各段里程相加，第二天走湖畔、第五天直接還車，全程經中山峠約 280 km，未計市區繞行。圖上路線為示意，實際行駛以當日路況與導航為準。</p></details>"
+            "以手帖各段里程相加，第二天走湖畔並從水之驛直達留壽都、第五天直接還車，全程經中山峠約 280 km，未計真狩和市區繞行。圖上路線為示意，實際行駛以當日路況與導航為準。</p></details>"
         ),
         '      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>',
         '    <span class="vh" role="status" aria-live="polite"></span>',
