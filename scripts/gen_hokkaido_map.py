@@ -22,8 +22,12 @@ DAYS = [
 # 與各天的 maplink[data-route] 配對。fv 沿用 d5 的起訖點，加上北廣島。
 DOG = "https://rusutsu.com/wp-content/uploads/dog-sledding_map.jpg"
 RAFT = "https://rusutsu.com/wp-content/uploads/2020/03/snow-activityland_map.jpg"
-TO_BISSE = ("18:00", "從飯店步行到大通 BISSE")
-DINNER = ("18:30", "耀い（已付，待店家確認）")
+TO_BISSE = ("19:00", "從飯店步行到大通 BISSE")
+DINNER = [
+    ("19:15", "建議抵達大通 BISSE 3F"),
+    ("19:30", "耀い（已確認，已付款）"),
+    ("21:10", "用餐結束（100 分鐘）"),
+]
 PASS = [("10:00", "留壽都退房出發"), ("10:45", "望羊中山休息")]
 SNOW = [
     ("10:30", "乃の風退房"),
@@ -127,7 +131,7 @@ CARDS = {
             ("15:00", "畫餅乾"),
             ("16:20", "離園回飯店"),
             TO_BISSE,
-            DINNER,
+            *DINNER,
         ],
         [("d4b", "經白色戀人公園")],
         D4_NOTE,
@@ -143,7 +147,7 @@ CARDS = {
             ("15:30", "出發往飯店"),
             ("16:40", "預計入住"),
             TO_BISSE,
-            DINNER,
+            *DINNER,
         ],
         [("d4b2", "經滝野公園")],
         D4_NOTE,
@@ -158,7 +162,7 @@ CARDS = {
             ("13:00", "逛動物園"),
             ("15:20", "回飯店休息"),
             TO_BISSE,
-            DINNER,
+            *DINNER,
         ],
         [("d4b3", "經円山動物園")],
         D4_NOTE,
@@ -173,8 +177,8 @@ CARDS = {
             ("14:30", "飯店停車、寄行李"),
             ("15:30", "AOAO SAPPORO 入館"),
             ("17:45", "狸小路二丁目"),
-            ("18:00", "從狸小路往北回大通 BISSE"),
-            DINNER,
+            ("19:00", "從狸小路往北回大通 BISSE"),
+            *DINNER,
         ],
         [("d4b4", "開車到飯店"), ("d4b4walk", "步行經 AOAO、狸小路到耀い")],
         D4_NOTE,

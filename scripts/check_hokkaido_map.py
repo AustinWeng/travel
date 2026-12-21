@@ -118,15 +118,29 @@ def main():
     assert len(base) == len(set(base)) == 11
     assert len(nav) == len(set(nav)) == 12 and set(nav) == set(base) | {"fv"}
     assert all(re.search(rf"\b{key}: dir\(", html) for key in base)
-    dinner = "<span>18:30</span>耀い（已付，待店家確認）"
-    assert embedded.count(dinner) == 4
+    dinner = [
+        ("19:15", "建議抵達大通 BISSE 3F"),
+        ("19:30", "耀い（已確認，已付款）"),
+        ("21:10", "用餐結束（100 分鐘）"),
+    ]
+    assert embedded.count("<span>19:30</span>耀い") == 4
     for key, route in zip(city, ["d4b", "d4b2", "d4b3", "d4b4"]):
         card = embedded.split(f'data-card="{key}"', 1)[1].split('class="gm-more"', 1)[0]
         assert f'data-trip-link="{route}" href="#d4-{key}"' in card
         drive = re.search(rf"\b{route}: dir\(([^\n]+)\)", html)[1]
         assert "道の駅 望羊中山" in drive and "クロスホテル札幌" in drive
         assert "<span>10:45</span>望羊中山休息" in card
-        assert dinner in card
+        evening = [("19:00", "從飯店步行到大通 BISSE")]
+        if key == "b4":
+            evening = [
+                ("15:30", "AOAO SAPPORO 入館"),
+                ("17:45", "狸小路二丁目"),
+                ("19:00", "從狸小路往北回大通 BISSE"),
+            ]
+        stops = re.findall(r"<li><span>([^<]+)</span>([^<]+)</li>", card)
+        expected = evening + dinner
+        assert stops[-len(expected):] == expected, key
+        assert not re.search(r"18:00|18:30|待店家確認", card), key
         assert "07:30" in card and "中山峠" in card
     assert 'data-trip-link="d4b4walk" href="#d4-b4"' in embedded
     assert "氷雪の門" not in html and "d4hyosetsu" not in html
