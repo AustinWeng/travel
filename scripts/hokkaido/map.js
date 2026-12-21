@@ -2,7 +2,7 @@
 (function () {
   const map = document.getElementById('geomap');
   const all = selector => Array.from(map.querySelectorAll(selector));
-  const state = {day:'0', lake:'a', lunch:'water', resort:'ski', city:'b4', view:'road', back:'b'};
+  const state = {day:'0', lake:'a', afternoon:'normal', lunch:'water', resort:'ski', city:'b4', view:'road', back:'b'};
   const choices = all('[data-pick]');
   const layers = all('[data-when]');
   const lines = all('[data-line]');
@@ -32,11 +32,12 @@
 
   function render() {
     const day = state.day;
-    const tour = ['all', 'd1', state.lake === 'a' ? 'normal' : state.lunch,
+    const tour = ['all', 'd1', state.lake === 'a' ? state.afternoon : state.lunch,
       state.resort, state.city, state.back === 'a' ? 'fv' : 'd5'][Number(day)];
     zoom(day);
     const focus = day === '4' && state.view === 'city';
-    const frame = ['region','region','lake','resort',focus ? state.city : 'pass','region'][Number(day)];
+    const frame = ['region','region',tour === 'makkari' ? 'makkari' : 'lake',
+      'resort',focus ? state.city : 'pass','region'][Number(day)];
     visible = new Set(['day'+day, 'map-'+frame, tour]);
     if (day === '2' && state.lake === 'b') visible.add('lunch');
     const routes = {all:['d1','d2','b','d5'], water:['snow'], ski:['rail','walk'],

@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -59,10 +60,11 @@ def main():
     ]
     ns = {"s": "http://www.w3.org/2000/svg"}
     frames = re.findall(r'class="gm-frame gm-map-([a-z0-9]+)"', embedded)
-    assert len(frames) == len(svgs) == 8
+    assert len(frames) == len(svgs) == 9
     routes = {
         "region": {"d1", "d2", "b", "d5", "fv"},
         "lake": {"normal", "snow", "sairo"},
+        "makkari": {"makkari"},
         "resort": {"walk", "rail"},
         "pass": {"b"},
         "b1": {"drive"},
@@ -95,7 +97,7 @@ def main():
         box = svg.find("s:rect", ns)
         x, y, w, h = (float(box.attrib[k]) for k in ("x", "y", "width", "height"))
         assert 0 < x < x + w < 98 and 0 < y < y + h < 87
-    print("PASS 手機與桌面共用八張圖、路線、點位及全島定位框")
+    print("PASS 手機與桌面共用九張圖、路線、點位及全島定位框")
     ids = re.findall(r'\bid="([^"]+)"', html)
     assert len(ids) == len(set(ids)), "頁面 id 重複"
     for link in re.findall(r'href="#([^"]+)"', embedded):
@@ -104,8 +106,15 @@ def main():
     assert re.findall(r'class="gm-day-link" href="#day(\d)"', embedded) == list("12345")
     city = ["b1", "b2", "b3", "b4"]
     cards = re.findall(r'data-card="(\w+)"', embedded)
-    prior_days = ["all", "d1", "normal", "water", "sairo", "ski", "indoor"]
+    prior_days = ["all", "d1", "normal", "makkari", "water", "sairo", "ski", "indoor"]
     assert cards == [*prior_days, *city, "d5", "fv"]
+    assert re.findall(r'data-pick="lake" value="(\w+)"', embedded) == ["a", "b"]
+    assert 'data-pick="lake" value="a" aria-pressed="true"' in embedded
+    assert re.findall(r'data-pick="afternoon" value="(\w+)"', embedded) == [
+        "normal", "makkari"
+    ]
+    assert 'data-pick="afternoon" value="normal" aria-pressed="true"' in embedded
+    assert re.findall(r'data-pick="lunch" value="(\w+)"', embedded) == ["water", "sairo"]
     assert re.findall(r'data-pick="city" value="(\w+)"', embedded) == city
     assert 'data-pick="city" value="b4" aria-pressed="true"' in embedded
     assert re.findall(r'data-pick="view" value="(\w+)"', embedded) == ["road", "city"]
@@ -115,9 +124,38 @@ def main():
     )
     nav = re.findall(r'data-trip-link="(\w+)"', embedded)
     base = re.findall(r'class="maplink" data-route="(\w+)"', html)
-    assert len(base) == len(set(base)) == 11
-    assert len(nav) == len(set(nav)) == 12 and set(nav) == set(base) | {"fv"}
+    assert len(base) == len(set(base)) == 12
+    # A 案的兩張卡共用前段 d2，正文仍僅一條 d2 導航。
+    assert Counter(nav) == Counter([*base, "d2", "fv"])
     assert all(re.search(rf"\b{key}: dir\(", html) for key in base)
+    lake_stops = {}
+    for key, links in {
+        "normal": ["d2", "d2end"],
+        "makkari": ["d2", "d2makkari"],
+        "water": ["d2b"],
+        "sairo": ["d2snow"],
+    }.items():
+        card = embedded.split(f'data-card="{key}"', 1)[1].split('class="gm-more"', 1)[0]
+        assert re.findall(r'data-trip-link="(\w+)"', card) == links, key
+        lake_stops[key] = re.findall(r"<li><span>([^<]+)</span>([^<]+)</li>", card)
+        if key == "makkari":
+            assert "水之驛起約 32 km" in card and "17:00 前預約付款" in card
+        else:
+            assert "真狩" not in card
+    assert lake_stops["normal"][-1] == ("15:00", "留壽都本館入住")
+    assert lake_stops["makkari"] == lake_stops["normal"][:-1] + [
+        ("14:20", "水之驛出發"),
+        ("15:00", "預計抵達真狩，拍羊蹄山"),
+        ("15:25", "最晚離開真狩，折返留壽都"),
+        ("15:50", "預計抵達留壽都本館"),
+    ]
+    assert 'class="gm-more" href="#d2-makkari">看即時影像與詳細行程' in embedded
+    detour = embedded.split('class="gm-frame gm-map-makkari"', 1)[1].split("</div>", 1)[0]
+    assert all(term in detour for term in ("水之驛", "真狩", "留壽都", "羊蹄山", "gm-peak"))
+    direct = re.search(r"\bd2end: dir\(([^\n]+)\)", html)[1]
+    assert direct == "'とうや水の駅食堂TSUDOU', 'ルスツリゾートホテル＆コンベンション'"
+    via = "['42.739339,140.880522', '道の駅 真狩フラワーセンター']"
+    assert f"d2makkari: dir({direct}, {via})" in html
     dinner = [
         ("19:15", "建議抵達大通 BISSE 3F"),
         ("19:30", "耀い（已確認，已付款）"),
@@ -129,7 +167,7 @@ def main():
         assert f'data-trip-link="{route}" href="#d4-{key}"' in card
         drive = re.search(rf"\b{route}: dir\(([^\n]+)\)", html)[1]
         assert "道の駅 望羊中山" in drive and "クロスホテル札幌" in drive
-        assert "<span>10:45</span>望羊中山休息" in card
+        assert "<span>10:45</span>望羊中山休息，晴天拍羊蹄山" in card
         evening = [("19:00", "從飯店步行到大通 BISSE")]
         if key == "b4":
             evening = [
@@ -155,7 +193,7 @@ def main():
         embedded,
         re.IGNORECASE,
     )
-    print("PASS 五日錨點、12 組行程、12 條導航及離線圖層")
+    print("PASS 五日錨點、13 組行程、13 條導航及離線圖層")
     # 直接取頁面 token，不複製配色到測試中。
     palettes = re.findall(r"(?<!\w)#geomap\s*\{([^}]*--gm-ocean[^}]*)\}", html)
     assert len(palettes) == 3, "需含 light、system dark、explicit dark"
