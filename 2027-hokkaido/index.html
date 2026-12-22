@@ -554,7 +554,7 @@ section.plan-b{border-left-color:var(--sun-deep)}
   <h1>北海道冬旅行前手帖</h1>
   <p class="subtitle">2027/1/20（三）– 1/24（日）・5 天 4 夜・一家四口（2 大 2 小）</p>
   <div class="facts">
-    <span class="fact"><span class="em" aria-hidden="true">🚗</span>自駕 4 天 <b>約 280 km</b>（第 2 天直達）</span>
+    <span class="fact"><span class="em" aria-hidden="true">🚗</span>自駕 4 天 <b>約 280 km</b>（不含真狩）</span>
     <span class="fact"><span class="em" aria-hidden="true">❄️</span>玩雪滑雪 <b>Rusutsu 2 晚</b></span>
     <span class="fact"><span class="em" aria-hidden="true">♨️</span>泡湯 <b>洞爺湖＋雪場＋札幌露天大浴場</b></span>
     <span class="fact"><span class="em" aria-hidden="true">🍲</span><a href="#d4-dinner">耀い晚餐</a> <b>19:30</b></span>
@@ -629,6 +629,10 @@ section.plan-b{border-left-color:var(--sun-deep)}
       <button type="button" data-pick="resort" value="ski" aria-pressed="true">A　滑雪與體驗</button>
       <button type="button" data-pick="resort" value="indoor" aria-pressed="false">B　室內活動</button>
     </div>
+    <div class="gm-options gm-morning" role="group" aria-label="早餐後的行程" data-when="ski d3makkari" hidden="hidden">
+      <button type="button" data-pick="morning" value="ski" aria-pressed="true">不開車・自由滑雪</button>
+      <button type="button" data-pick="morning" value="d3makkari" aria-pressed="false">晴天補拍真狩</button>
+    </div>
     <div class="gm-options gm-city" role="group" aria-label="札幌下午行程" data-when="day4" hidden="hidden">
       <button type="button" data-pick="city" value="b1" aria-pressed="false">B1<small>白色戀人</small></button>
       <button type="button" data-pick="city" value="b2" aria-pressed="false">B2<small>滝野</small></button>
@@ -699,12 +703,16 @@ section.plan-b{border-left-color:var(--sun-deep)}
             <path class="gm-lakes" d="M273.6,4L287.3,22.9L290.5,41.8L284.8,46.8L285.5,51.4L282.2,56.6L284.3,65.2L283.9,70.2L288.3,75.2L290.8,84.9L303.8,86.2L310.4,84.8L318.4,89.2L322.4,88.6L330.6,92.6L333.6,101.6L339.5,105.7L338.1,109.5L338.3,117.2L343.6,117.9L350.8,113.2L352.4,114L353.1,115.6L352.2,118.7L353.9,124.6L359.8,129.9L361.8,136.4L366.6,141.9L369.6,142.3L372.3,140.3L380,140.5L382.2,144.8L382.8,151.4L384.4,152.6L385.5,151.6L391.8,151.5L399.2,148.1L403.3,151.2L414.2,154.7L417.6,159.1L423.6,158.7L429.9,164.3L429.5,162.9L423.7,158.4L417.6,158.6L414.4,154.6L402.4,150.4L399.2,147.3L396.4,147.8L391.9,151.1L383.9,151.3L382.1,143.3L379.9,139.8L372.1,139.9L369.1,141.7L367,141.3L362.6,136.9L360.1,129.4L354.6,124.4L352.6,119.5L353.5,115.2L352.6,113.8L350.5,112.9L343.3,117.7L338.9,117.2L338.4,110.4L339.8,105.8L335.6,102.8L334.1,98.4L336.7,99.1L338.1,102L341.6,101.8L338.2,101.5L336.4,98.3L333.1,97.3L331.3,92.3L322.7,88.3L318.2,88.7L310.3,84.4L304,85.8L291,84.5L288.6,74.7L284.2,69.8L284.7,64L282.7,56.2L286.2,51.2L285.1,47L290.3,43.7L291,41.7L287.9,23.9L287.2,21.1L271.6,-2L273.6,4ZM430.6,166.1L431.5,171.4L432.6,172.1L430.6,166.1ZM433,172.4L436.9,175.1L439.9,180.8L437.1,174.9L433,172.4ZM440.3,181.7L440.7,182.4L448.8,185.4L452.2,185.4L462,190.6L452.8,185.2L446.3,184.3L440.3,181.7ZM460.3,354.8L462,352.3L460.7,354.1L459.4,353.8L460.3,354.8ZM443.7,387.9L444.6,390.4L446.3,388.1L443.7,387.9ZM419.1,59.1L426.1,44.8L419,58.6L420.5,72L419.1,59.1ZM358.2,102.6L354.4,103.2L347.9,100.5L341.7,102.2L343.1,102.8L347.5,100.7L354,103.8L358.2,102.6ZM370.6,100.8L376,100.4L378.3,98.9L387.9,98.7L391.9,96.7L394.6,96.9L394.9,96.5L391.7,96.6L387.6,98.6L378.2,98.7L376,100L370.6,100.8ZM395.3,96.1L398.2,92.9L403.8,93.1L407.2,86.7L414.1,82.8L407.2,86.6L403.9,92.7L398,92.8L395.3,96.1ZM390.8,164.1L394.2,171.6L396.3,173.5L390.8,164.1ZM396.3,173.5L400.2,174.9L402.8,177.8L400.2,174.9L396.3,173.5ZM318.1,389.1L316.3,383.1L313.2,378.4L304,373.1L303.8,366.4L297.1,357.4L288.6,353.4L287.9,350.6L282.3,343.8L278.6,343.9L274,340.1L270.5,339.9L266.8,335.6L261.8,334.6L258.8,336.2L255.8,341.7L249.7,345.5L245.4,345.9L238.6,342.9L233.6,336.3L229.2,336.2L226,333.3L217.6,338.1L213.3,343.1L212.6,345.2L214.6,347.2L210.8,347.6L205.6,354.9L207.2,357.9L205.6,365.5L203.5,365L202.6,367.8L196.8,370.6L194.5,378.2L190.5,377.6L187.6,380.6L186.3,383.9L187.1,390.9L183.6,390.2L181.1,392L233.6,392L235.8,390.3L238.9,391L242.2,387.6L245.2,386.8L247.6,387.6L251.4,391.5L254.2,392L258.6,390.5L259.3,392L324,392L322.2,389.9L319.8,390.5L318.1,389.1ZM313.9,377.6L315.3,376.9L315.7,373.8L313.9,377.6ZM244.6,284.4L243.7,284.6L244.2,288L245.1,287.8L244.6,284.4ZM132.1,14.6L130.1,12.9L130,15.4L132.2,16.8L134.3,14.5L132.1,14.6ZM9.5,84.9L8.4,82.8L6.9,83.7L6.2,88.4L-2,92.1L6,89.4L7.6,87.3L7.4,83.9L8.6,83.3L9.5,84.9ZM13.9,93.2L13.7,96.5L15.1,98.1L20.4,98.8L22.8,91.5L28.6,87.8L32.6,96.9L34.8,97.4L38.1,91.7L41.2,89.5L40.9,87.7L40.9,88.9L38.5,90.2L35.1,96.7L33.4,96.1L29.3,87.6L27.7,87.2L22.6,90.8L20.3,97.8L16.6,98.3L13.9,93.2ZM40.7,85.9L40.3,83.4L46.8,80.2L49.1,75.3L54.5,73.9L57.4,74.5L62.9,61.5L69.6,62.8L72.5,57.5L81.2,59.8L81.9,58.7L79.5,55.6L79.4,53.2L82.3,47.8L84.5,49.7L85.9,54.2L88.5,54.5L88.6,46.2L90.6,46.5L92,44.9L88.9,41.6L85.5,40.7L84.8,35.8L89.5,31.6L87.4,27.4L90.4,22L91.4,21.2L90.3,21.3L86.9,27.2L88.8,31.4L84.6,34.7L84.8,41.1L85.9,42.2L88.5,41.9L91.4,44.9L87.9,45.9L87.9,54.2L86.6,54.1L83.8,47.6L80.7,47.1L78.8,54.4L81.3,58.8L72.2,57.1L69.6,62.1L66.8,60.9L62.5,61.2L57.1,73.8L54.5,73L48.5,74.6L46.4,79.9L40.2,81.6L39.4,84.6L40.7,85.9ZM91.5,21.2L93.9,22.6L94.6,21.6L90.1,8.4L88.4,5.9L85,5.3L84.4,3.5L88.8,0.8L92.1,0.7L93.8,7L98.2,11.7L99.7,10.3L99.3,7.7L98.6,6.6L96.7,7L98.6,7.7L98.3,10.9L94,6.2L93.9,2.9L91.7,-0.5L85.3,1.8L83.4,4L84.8,6L88.8,7L94,21.2L91.5,21.2ZM96.6,6.9L95.9,5.1L97.9,2.2L102.8,3.9L103,1.9L100.1,-2L102.3,1.9L101.2,3L98.3,1.6L95.7,4.2L95.6,6.5L96.6,6.9ZM0.3,85.8L-2,87.7L-2,90.3L-0.5,89.4L0.9,85.1L-2,81.4L0.3,85.8Z"/>
           </g>
           <path class="gm-route gm-route-makkari" data-line="makkari" d="M222.1,333.9L221.6,333.3L223.1,331.7L218.7,321.7L216.3,319.1L216.2,315.4L212.6,314.6L211.5,313.1L212.4,311.5L216.6,309.9L218.8,310.2L220.9,313.5L222.7,310.5L225.6,309.4L229.4,310.6L229.9,309.7L227.7,302L231.8,300.8L233,299L232,284.7L230.6,283.7L226.7,284L225.3,282.6L229.3,276.4L231.8,275L232.1,273.6L230.8,272.2L226.8,273.8L225.4,273.3L223.4,263.2L227.9,261L241.2,246.7L243.8,244.9L251.2,242.5L252.7,238.2L251.6,228.3L254.5,216L257.4,211.7L260.7,209.1L273,190.7L277,188.1L274.4,185.5L273.8,185L272.2,184L271.9,183.6L268.3,176.8L266.2,173.4L264.6,172.5L264.2,172.4L260.5,172L258.8,171.4L258,170.7L256.3,167.5L254.3,167L253.4,166.7L252.9,166.3L251.2,164.8L249.2,164.6L247,165.7L246,166.1L242.8,166.2L241.1,167.3L240,167.4L237.2,166.7L234.6,165.7L228,165L218.2,160.1L217,159.6L207.3,158.9L205,158.5L198.4,155.4L193.1,150.9L192.3,151.3L192.3,150.3L192.8,150.6L193.1,150.9L193.6,151.3L198.4,155.4L201.3,156.7L205,158.5L217,159.6L228,165L229.7,165.2L234.6,165.7L240,167.4L242.8,166.2L245.3,166.3L246,166.1L249.2,164.6L250.5,164.6L251.2,164.8L253.4,166.7L256.3,167.5L258.8,171.4L259.7,171.8L260.5,172L264.6,172.5L265.4,172.8L266.2,173.4L271.9,183.6L272.2,184L274.4,185.5L276.4,187.4L277,188.1L293.6,179L300.8,173.3L303.5,168.5" hidden="hidden"/>
+          <path class="gm-route gm-route-d3makkari" data-line="d3makkari" d="M303.5,168.5L300.8,173.3L293.6,179L277,188.1L276.4,187.4L274.4,185.5L272.2,184L271.9,183.6L266.2,173.4L265.4,172.8L264.6,172.5L260.5,172L259.7,171.8L258.8,171.4L256.3,167.5L253.4,166.7L251.2,164.8L250.5,164.6L249.2,164.6L246,166.1L245.3,166.3L242.8,166.2L240,167.4L234.6,165.7L229.7,165.2L228,165L217,159.6L205,158.5L201.3,156.7L198.4,155.4L193.6,151.3L193.1,150.9L192.8,150.6L192.3,150.3L192.3,151.3" hidden="hidden"/>
         </svg>
-        <span class="gm-label gm-left" data-xy="221.9,334.2" style="left:48.239%;top:85.692%"><b>水之驛<small>14:20 出發</small></b></span>
-        <span class="gm-label gm-left" data-xy="192.8,151.7" style="left:41.913%;top:38.897%"><b>真狩<small>15:00–15:25</small></b></span>
-        <span class="gm-label gm-right" data-xy="303.0,167.8" style="left:65.870%;top:43.026%"><b>留壽都<small>約 15:50</small></b></span>
+        <span class="gm-label gm-left" data-xy="221.9,334.2" style="left:48.239%;top:85.692%" data-when="makkari" hidden="hidden"><b>水之驛<small>14:20 出發</small></b></span>
+        <span class="gm-label gm-left" data-xy="192.8,151.7" style="left:41.913%;top:38.897%" data-when="makkari" hidden="hidden"><b>真狩<small>15:00–15:25</small></b></span>
+        <span class="gm-label gm-right" data-xy="303.0,167.8" style="left:65.870%;top:43.026%" data-when="makkari" hidden="hidden"><b>留壽都<small>約 15:50</small></b></span>
+        <span class="gm-label gm-top" data-xy="303.0,167.8" style="left:65.870%;top:43.026%" data-when="d3makkari" hidden="hidden"><b>留壽都本館<small>07:45 去・09:05 回</small></b></span>
+        <span class="gm-label gm-left" data-xy="192.8,151.7" style="left:41.913%;top:38.897%" data-when="d3makkari" hidden="hidden"><b>真狩道之驛<small>08:15–08:35</small></b></span>
         <span class="gm-label gm-left gm-peak" data-xy="191.4,49.7" style="left:41.609%;top:12.744%"><b>羊蹄山</b></span>
-        <span class="gm-orient">午餐後路線・北向上</span>
+        <span class="gm-orient" data-when="makkari" hidden="hidden">午餐後路線・北向上</span>
+        <span class="gm-orient" data-when="d3makkari" hidden="hidden">原路往返・北向上</span>
       </div>
       <div class="gm-frame gm-map-resort" role="img" aria-label="當日路線" data-when="map-resort" hidden="hidden">
         <svg class="gm-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 390" aria-hidden="true">
@@ -813,7 +821,7 @@ section.plan-b{border-left-color:var(--sun-deep)}
         <div class="gm-days">
           <a class="gm-day-link" href="#day1"><b>D1</b><span>新千歲到洞爺湖<small>道央道・住乃の風 1 晚</small><span class="vh">，查看當日行程</span></span></a>
           <a class="gm-day-link" href="#day2"><b>D2</b><span>洞爺湖西岸到留壽都<small>沿湖停靠・住度假村 2 晚</small><span class="vh">，查看當日行程</span></span></a>
-          <a class="gm-day-link" href="#day3"><b>D3</b><span>留壽都度假村<small>全家滑雪・當天不開車</small><span class="vh">，查看當日行程</span></span></a>
+          <a class="gm-day-link" href="#day3"><b>D3</b><span>留壽都度假村<small>全家滑雪・晴天可去真狩補拍</small><span class="vh">，查看當日行程</span></span></a>
           <a class="gm-day-link" href="#day4"><b>D4</b><span>留壽都到札幌<small>經中山峠・札幌 1 晚</small><span class="vh">，查看當日行程</span></span></a>
           <a class="gm-day-link" href="#day5"><b>D5</b><span>札幌到新千歲<small>還車後搭接駁車到航廈</small><span class="vh">，查看當日行程</span></span></a>
         </div>
@@ -922,6 +930,31 @@ section.plan-b{border-left-color:var(--sun-deep)}
           <a class="gm-go" href="https://rusutsu.com/wp-content/uploads/dog-sledding_map.jpg" target="_blank" rel="noopener">犬橇集合圖<span aria-hidden="true"> ↗</span></a>
           <a class="gm-go" href="https://rusutsu.com/wp-content/uploads/2020/03/snow-activityland_map.jpg" target="_blank" rel="noopener">泛舟集合圖<span aria-hidden="true"> ↗</span></a>
           <a class="gm-more" href="#day3">查看詳細行程</a>
+        </div>
+      </div>
+      <div class="gm-card" data-card="d3makkari" hidden>
+        <h3>早餐後去真狩補拍羊蹄山</h3><p class="gm-stat">往返約 20 km・冬季單程預留 30 分鐘</p>
+        <ol class="gm-timeline">
+          <li><span>07:00</span>早餐時看真狩即時影像、查路況</li>
+          <li><span>07:45</span>從留壽都本館出發</li>
+          <li><span>08:15</span>道の駅 真狩フラワーセンター拍照</li>
+          <li><span>08:35</span>原路返回留壽都</li>
+          <li><span>09:05</span>抵達本館</li>
+          <li><span>09:15</span>領雪具與纜車票</li>
+          <li><span>10:00</span>西山自由滑雪，11:15 收板</li>
+          <li><span>11:30</span>南翼午餐</li>
+          <li><span>12:20</span>搭單軌到 Westin 側</li>
+          <li><span>13:00</span>犬橇・兩個孩子</li>
+          <li><span>14:30</span>雪上泛舟・全家</li>
+          <li><span>15:15</span>回本館還雪具</li>
+        </ol>
+        <p class="gm-note">看不清山頂、路況不佳或出發太晚，就留在園區滑雪。下午兩項體驗照原計畫，集合時間以預約通知為準。</p>
+        <div class="gm-actions">
+          <span class="gm-provider">Google Maps 導航</span>
+          <a class="gm-go" data-trip-link="d3makkari" href="#d3-makkari">留壽都本館往返真狩<span aria-hidden="true"> ↗</span></a>
+          <a class="gm-go" href="https://rusutsu.com/wp-content/uploads/dog-sledding_map.jpg" target="_blank" rel="noopener">犬橇集合圖<span aria-hidden="true"> ↗</span></a>
+          <a class="gm-go" href="https://rusutsu.com/wp-content/uploads/2020/03/snow-activityland_map.jpg" target="_blank" rel="noopener">泛舟集合圖<span aria-hidden="true"> ↗</span></a>
+          <a class="gm-more" href="#d3-makkari">看即時影像與詳細行程</a>
         </div>
       </div>
       <div class="gm-card" data-card="indoor" hidden>
@@ -1067,7 +1100,7 @@ section.plan-b{border-left-color:var(--sun-deep)}
 (function () {
   const map = document.getElementById('geomap');
   const all = selector => Array.from(map.querySelectorAll(selector));
-  const state = {day:'0', lake:'a', afternoon:'normal', lunch:'water', resort:'ski', city:'b4', view:'road', back:'b'};
+  const state = {day:'0', lake:'a', afternoon:'normal', lunch:'water', resort:'ski', morning:'ski', city:'b4', view:'road', back:'b'};
   const choices = all('[data-pick]');
   const layers = all('[data-when]');
   const lines = all('[data-line]');
@@ -1076,19 +1109,18 @@ section.plan-b{border-left-color:var(--sun-deep)}
   const active = token => token.split(' ').some(value => visible.has(value));
   let visible;
 
-  // 三個視野共用同一份區域圖；同步平移地名與北海道小圖的方框。
-  const region = map.querySelector('.gm-map-region');
-  const locator = region.querySelector('rect');
-  const [left, top, width, height] = locator.dataset.box.split(',').map(Number);
-  function zoom(day) {
-    const [x,y,w] = {1:[57,104,335],5:[218,48,210]}[day] || [0,0,460];
+  // 全程圖與真狩圖各有不同視野，同步移動地名與全島定位框。
+  function zoom(figure, [x,y,w] = [0,0,460]) {
     const scale = w / 460;
-    region.querySelector('.gm-map').setAttribute('viewBox', [x,y,w,390*scale].join(' '));
-    region.querySelectorAll('[data-xy]').forEach(el => {
+    figure.querySelector('.gm-map').setAttribute('viewBox', [x,y,w,390*scale].join(' '));
+    figure.querySelectorAll('[data-xy]').forEach(el => {
       const [east,south] = el.dataset.xy.split(',').map(Number);
       el.style.left = (east-x) / w * 100 + '%';
       el.style.top = (south-y) / (390*scale) * 100 + '%';
     });
+    const locator = figure.querySelector('.gm-island rect');
+    if (!locator) return;
+    const [left, top, width, height] = locator.dataset.box.split(',').map(Number);
     locator.setAttribute('x', left + width*x/460);
     locator.setAttribute('y', top + height*y/390);
     locator.setAttribute('width', width*scale);
@@ -1098,11 +1130,10 @@ section.plan-b{border-left-color:var(--sun-deep)}
   function render() {
     const day = state.day;
     const tour = ['all', 'd1', state.lake === 'a' ? state.afternoon : state.lunch,
-      state.resort, state.city, state.back === 'a' ? 'fv' : 'd5'][Number(day)];
-    zoom(day);
+      state.resort === 'ski' ? state.morning : state.resort, state.city, state.back === 'a' ? 'fv' : 'd5'][Number(day)];
     const focus = day === '4' && state.view === 'city';
     const frame = ['region','region',tour === 'makkari' ? 'makkari' : 'lake',
-      'resort',focus ? state.city : 'pass','region'][Number(day)];
+      tour === 'd3makkari' ? 'makkari' : 'resort',focus ? state.city : 'pass','region'][Number(day)];
     visible = new Set(['day'+day, 'map-'+frame, tour]);
     if (day === '2' && state.lake === 'b') visible.add('lunch');
     const routes = {all:['d1','d2','b','d5'], water:['snow'], ski:['rail','walk'],
@@ -1116,7 +1147,9 @@ section.plan-b{border-left-color:var(--sun-deep)}
     const card = panels.find(el => el.dataset.card === tour);
     const heading = card.querySelector('h3').textContent;
     const figure = map.querySelector('.gm-frame:not([hidden])');
-    const places = Array.from(figure.querySelectorAll('.gm-label:not([hidden])'), el => el.textContent.trim());
+    if (frame === 'region') zoom(figure, {1:[57,104,335],5:[218,48,210]}[day]);
+    if (frame === 'makkari') zoom(figure, tour === 'd3makkari' ? [101,4,265] : undefined);
+    const places = Array.from(figure.querySelectorAll('.gm-label:not([hidden])'), el => el.innerText.replace(/\n/g, '，'));
     figure.setAttribute('aria-label', heading + '。' + places.join('、'));
     announcement.textContent = heading + (focus ? (tour === 'b4' ? '，札幌步行圖' : '，景點到飯店') : '');
   }
@@ -1301,15 +1334,15 @@ section.plan-b{border-left-color:var(--sun-deep)}
     <div class="day-band"><span class="dnum">DAY 3</span><span class="ddate">1/22（五）</span><span class="dtheme">全家滑雪・狗拉雪橇與雪上泛舟</span></div>
     <div class="day-inner">
       <ul class="tl">
-          <li><span class="tt">07:00</span><span class="tx">早餐，確認雪況與活動通知<small>前一晚先確認 Oktoberfest、Crescent Hall 哪間供應早餐。今天全家一起滑雪，不排課。依孩子體力提早收板，留時間吃午餐。</small></span></li>
+          <li><span class="tt">07:00</span><span class="tx">早餐，確認雪況與活動通知<small>前一晚先確認 Oktoberfest、Crescent Hall 哪間供應早餐。原訂整天不開車，全家自由滑雪，不排課。<a href="#d3-makkari">晴天備案・早餐後去真狩拍羊蹄山</a></small></span></li>
       </ul>
       <div class="plans">
       <section class="plan plan-a" aria-labelledby="d3-plan-a">
         <div class="plan-h" id="d3-plan-a"><span class="plan-tag">A 案</span><span class="vh">・</span><span class="plan-name">全家自由滑雪</span><small>上午西山・下午兩項體驗</small></div>
         <ul class="tl">
           <li><span class="tt">08:15</span><span class="tx">領雪具與纜車票<small>南翼 1 樓或北翼 2 樓辦租借，先線上<a href="https://rusutsu.com/rentals-station/" target="_blank" rel="noopener">雪具預填</a>。四人<a href="https://rusutsu.com/winter-lift-tickets/" target="_blank" rel="noopener">五小時纜車票</a>線上共 ¥32,600，第一次刷閘後連續計時。下午還要穿雪衣，租全套選一日。</small></span></li>
-          <li><span class="tt">09:00</span><span class="tx">西山一起滑，11:15 收板<small>全家從 <a href="https://rusutsu.com/blog/231/" target="_blank" rel="noopener">White Lover 雪道</a>開始，能穩定煞停和轉彎再考慮 Family Course。看當天開放情況和最慢的孩子調整，穿回防滑雪靴再去午餐。</small></span></li>
-          <li><span class="tt">11:30</span><span class="tx">南翼 1 樓午餐<small><a href="https://rusutsu.com/en/dining/pub-cricket-w/" target="_blank" rel="noopener">Pub Cricket</a> 營業以當週為準。若要候位就改吃簡餐，12:20 前準備好雪衣、手套和毛帽。</small></span></li>
+          <li><span class="tt">09:00</span><span class="tx">西山一起滑，11:15 收板<small>全家從 <a href="https://rusutsu.com/blog/231/" target="_blank" rel="noopener">White Lover 雪道</a>開始，能穩定煞停和轉彎再考慮 Family Course。依雪道開放情況和最慢的孩子調整，累了就提早收板，換回防滑雪靴再去午餐。</small></span></li>
+          <li id="d3-lunch"><span class="tt">11:30</span><span class="tx">南翼 1 樓午餐<small><a href="https://rusutsu.com/en/dining/pub-cricket-w/" target="_blank" rel="noopener">Pub Cricket</a> 營業以當週為準。若要候位就改吃簡餐，12:20 前準備好雪衣、手套和毛帽。</small></span></li>
           <li><span class="tt">12:20</span><span class="tx">從南翼搭單軌到 Westin 側<small>車程約 5 分鐘，另留候車和步行時間。兩個集合點不同，建議提早 15 分鐘到場，依預約通知為準。</small></span></li>
           <li><span class="tt">13:00</span><span class="tx"><a href="https://rusutsu.com/en/winter-activities/dog-sledding/" target="_blank" rel="noopener">狗拉雪橇</a> · 兩個孩子體驗<small>家長陪到場，先確認兩個孩子能同梯參加。每梯最多 2 人，含接送和說明約 15 分鐘。限滿 4 歲、每人不超過 70 公斤。兩人共 ¥11,660。<a href="https://rusutsu.com/wp-content/uploads/dog-sledding_map.jpg" target="_blank" rel="noopener">犬橇集合圖</a></small></span></li>
           <li><span class="tt">14:30</span><span class="tx"><a href="https://rusutsu.com/en/activities/winter-activities/snow-rafting/" target="_blank" rel="noopener">雪上泛舟</a> · 全家四人<small>中間休息、暖身，依通知到 Snow Activity Land 集合，訂票時兩大、兩小要選同一場。體驗約 10–15 分鐘，兩大兩小共 ¥11,600。<a href="https://rusutsu.com/wp-content/uploads/2020/03/snow-activityland_map.jpg" target="_blank" rel="noopener">泛舟集合圖</a></small></span></li>
@@ -1326,6 +1359,16 @@ section.plan-b{border-left-color:var(--sun-deep)}
           <li><span class="tt">晚餐後</span><span class="tx">Multi-Ball 互動球牆<small>15:00–21:00 每場 50 分，每組 ¥5,000，全家一起玩；要前一天 16:30 前預約並付款。活動櫃台 0136-46-3332（8:00–17:00）。</small></span></li>
         </ul>
       </section>
+      </div>
+      <div class="opt" id="d3-makkari">
+        <div class="opt-h"><span class="opt-tag">A 案・晴天備案</span><span class="opt-name">早餐後去真狩補拍羊蹄山</span></div>
+        <div class="opt-body"><b>07:00 早餐時</b>看<a href="https://www.vill.makkari.lg.jp/webcam/" target="_blank" rel="noopener">真狩村即時影像</a>，確認拍攝時間，再查<a href="https://www.road-info-prvs.mlit.go.jp/roadinfo/" target="_blank" rel="noopener">道路資訊</a>。昨天沒拍到，今天才考慮 <b>07:45</b> 從留壽都本館出發。雲遮山頂、路況差或趕不上就照<a href="#d3-plan-a">原案滑雪</a>，下午才放晴也不追。</div>
+        <div class="opt-time"><b>08:15–08:35</b> 在道の駅 真狩フラワーセンター<a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%20%E7%9C%9F%E7%8B%A9%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟：道の駅 真狩フラワーセンター"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>地圖</a>拍全家福。從公廁棟前廣場往北拍，只走已除雪的開放區。館內還沒營業，<a href="https://hokkaido-michinoeki.jp/rinjiinfo/71041/" target="_blank" rel="noopener">戶外停車場和 24 小時公廁</a>冬季可用。</div>
+        <div class="opt-body"><b>09:05</b> 回本館，<b>09:15</b> 領雪具與纜車票，<b>10:00–11:15</b> 全家在西山自由滑雪。<a href="#d3-lunch">11:30 南翼午餐</a>和下午活動照原案。</div>
+        <div class="drive">
+          <span class="km">往返約 <b>20 km</b>，冬季單程估 30 分鐘。</span>
+          <a class="maplink" data-route="d3makkari" href="#" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>留壽都本館往返真狩</a>
+        </div>
       </div>
       <ul class="tl">
           <li><span class="tt">17:30</span><span class="tx">自助晚餐，餐後整理行李<small>暫定 17:30，餐廳與時段依當週公告。把裝備和衣物收好，隔天預計 10:00 退房前往札幌。</small></span></li>
@@ -1555,6 +1598,7 @@ section.plan-b{border-left-color:var(--sun-deep)}
       <tr><td data-label="路段">とうや水の駅 → Rusutsu（直達）</td><td data-label="距離" class="num">約 19 km</td><td data-label="一般路況" class="num">40 分（冬・估）</td><td data-label="備註">道道 66 號接國道 230</td></tr>
       <tr><td data-label="路段">とうや水の駅 → <a href="#d2-makkari">真狩</a> → Rusutsu</td><td data-label="距離" class="num">約 32 km</td><td data-label="一般路況" class="num">65 分（冬・估）</td><td data-label="備註">晴天備案，另留 25 分拍照，最晚 15:25 離開真狩</td></tr>
       <tr><td data-label="路段">洞爺湖溫泉 → Rusutsu</td><td data-label="距離" class="num">30 km</td><td data-label="一般路況" class="num">40–50 分（冬）</td><td data-label="備註">道道 2 號接國道 230・中途無商店</td></tr>
+      <tr><td data-label="路段">Rusutsu 本館 ↔ <a href="#d3-makkari">真狩</a></td><td data-label="距離" class="num">往返約 20 km</td><td data-label="一般路況" class="num">單程 30 分（冬・估）</td><td data-label="備註">第 3 天晴天備案，另留 20 分拍照，08:35 離開真狩</td></tr>
       <tr><td data-label="路段">Rusutsu → 札幌市區</td><td data-label="距離" class="num">約 80 km</td><td data-label="一般路況" class="num">90 分</td><td data-label="備註">國道 230 中山峠，經定山溪</td></tr>
       <tr><td data-label="路段">札幌市區 → 白い恋人パーク（B1）</td><td data-label="距離" class="num">約 8 km</td><td data-label="一般路況" class="num">25 分</td><td data-label="備註">地鐵東西線宮の沢站步行 7 分</td></tr>
       <tr><td data-label="路段">Rusutsu → 滝野（B2）</td><td data-label="距離" class="num">約 70 km</td><td data-label="一般路況" class="num">約 1.5 小時（冬・估）</td><td data-label="備註">國道 230 中山峠、定山渓</td></tr>
@@ -1610,7 +1654,7 @@ section.plan-b{border-left-color:var(--sun-deep)}
 </section>
 
 <div class="foot">
-  住宿訂單與操作資訊核對於 2026/9/22，札幌住宿、租車還車資訊、第四天行程與花費估算於 2026/10/12 補入，Toyota 租車訂單於 2026/10/23 依確認信與變更信更新（D4 改停飯店、D5 改開車回機場還車）（來源：Gmail 訂房與租車確認信＋各飯店、Toyota 官方網站與訂房引擎）；景點營運資訊查證於各官方網站與 2025–2026 冬季住客評論，出發前建議再確認。行車距離與時間為估算值，實際以當天導航與路況為準。家庭內部使用。各日行程與路況查證於 2026/11/14（各設施官網、北海道開發局、NEXCO、Toyota 租車約款）；2026/12/14 更新前四天行程、雪上活動、晚餐與預算。2026/12/21 依 TasteTrip 確認信與 PDF 憑證更新耀い晚餐時間（19:30）及步行路線，第四天改經中山峠直達札幌，並更新旅費估算。2026/12/22 加入真狩與望羊中山的羊蹄山拍照提醒。標「估」「未公布」的項目出發前再確認。
+  住宿訂單與操作資訊核對於 2026/9/22，札幌住宿、租車還車資訊、第四天行程與花費估算於 2026/10/12 補入，Toyota 租車訂單於 2026/10/23 依確認信與變更信更新（D4 改停飯店、D5 改開車回機場還車）（來源：Gmail 訂房與租車確認信＋各飯店、Toyota 官方網站與訂房引擎）；景點營運資訊查證於各官方網站與 2025–2026 冬季住客評論，出發前建議再確認。行車距離與時間為估算值，實際以當天導航與路況為準。家庭內部使用。各日行程與路況查證於 2026/11/14（各設施官網、北海道開發局、NEXCO、Toyota 租車約款）；2026/12/14 更新前四天行程、雪上活動、晚餐與預算。2026/12/21 依 TasteTrip 確認信與 PDF 憑證更新耀い晚餐時間（19:30）及步行路線，第四天改經中山峠直達札幌，並更新旅費估算。2026/12/22 加入真狩與望羊中山的羊蹄山拍照提醒，以及第 3 天早餐後的真狩補拍備案。標「估」「未公布」的項目出發前再確認。
 </div>
 
 </div>
@@ -1630,6 +1674,7 @@ section.plan-b{border-left-color:var(--sun-deep)}
     d2makkari: dir('とうや水の駅食堂TSUDOU', 'ルスツリゾートホテル＆コンベンション', ['42.739339,140.880522', '道の駅 真狩フラワーセンター']),
     d2b: dir('ザ レイクビューTOYA 乃の風リゾート', 'ルスツリゾートホテル＆コンベンション', ['洞爺湖ビジターセンター・火山科学館', 'レークヒル・ファーム', 'とうや水の駅食堂TSUDOU']),
     d2snow: dir('ザ レイクビューTOYA 乃の風リゾート', 'ルスツリゾートホテル＆コンベンション', ['洞爺湖ビジターセンター・火山科学館', 'レークヒル・ファーム', 'サイロ展望台']),
+    d3makkari: dir('ルスツリゾートホテル＆コンベンション', 'ルスツリゾートホテル＆コンベンション', ['道の駅 真狩フラワーセンター']),
     d4b: dir('ルスツリゾートホテル＆コンベンション', 'クロスホテル札幌', ['道の駅 望羊中山', '白い恋人パーク']),
     d4b2: dir('ルスツリゾートホテル＆コンベンション', 'クロスホテル札幌', ['道の駅 望羊中山', '国営滝野すずらん丘陵公園']),
     d4b3: dir('ルスツリゾートホテル＆コンベンション', 'クロスホテル札幌', ['道の駅 望羊中山', '札幌市円山動物園']),

@@ -4,6 +4,7 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -14,7 +15,7 @@ END = "  <!-- hokkaido-map:generated:end -->"
 DAYS = [
     ("新千歲到洞爺湖", "道央道・住乃の風 1 晚"),
     ("洞爺湖西岸到留壽都", "沿湖停靠・住度假村 2 晚"),
-    ("留壽都度假村", "全家滑雪・當天不開車"),
+    ("留壽都度假村", "全家滑雪・晴天可去真狩補拍"),
     ("留壽都到札幌", "經中山峠・札幌 1 晚"),
     ("札幌到新千歲", "還車後搭接駁車到航廈"),
 ]
@@ -42,6 +43,14 @@ SNOW = [
     ("10:45", "火山科學館"),
     ("11:50", "Lake Hill Farm 冰淇淋"),
 ]
+RESORT_AFTERNOON = [
+    ("11:30", "南翼午餐"),
+    ("12:20", "搭單軌到 Westin 側"),
+    ("13:00", "犬橇・兩個孩子"),
+    ("14:30", "雪上泛舟・全家"),
+    ("15:15", "回本館還雪具"),
+]
+MEETING_MAPS = [(DOG, "犬橇集合圖"), (RAFT, "泛舟集合圖")]
 D4_NOTE = "07:30 查國道 230 中山峠路況。若有通行管制或暴風雪，先留在度假村等候。"
 # 名稱、車程、依序停靠、導航入口、提醒、詳細行程錨點
 CARDS = {
@@ -110,17 +119,27 @@ CARDS = {
     "ski": (
         "留壽都連住第 2 晚",
         "園區內移動・單軌約 5 分鐘",
-        [
-            ("09:00", "西山全家自由滑雪"),
-            ("11:30", "南翼午餐"),
-            ("12:20", "搭單軌到 Westin 側"),
-            ("13:00", "犬橇・兩個孩子"),
-            ("14:30", "雪上泛舟・全家"),
-            ("15:15", "回本館還雪具"),
-        ],
-        [(DOG, "犬橇集合圖"), (RAFT, "泛舟集合圖")],
+        [("09:00", "西山全家自由滑雪"), *RESORT_AFTERNOON],
+        MEETING_MAPS,
         "兩項體驗都要預約，圖上為建議時段。兩處集合點不同，依預約通知提早到場。",
         "day3",
+    ),
+    "d3makkari": (
+        "早餐後去真狩補拍羊蹄山",
+        "往返約 20 km・冬季單程預留 30 分鐘",
+        [
+            ("07:00", "早餐時看真狩即時影像、查路況"),
+            ("07:45", "從留壽都本館出發"),
+            ("08:15", "道の駅 真狩フラワーセンター拍照"),
+            ("08:35", "原路返回留壽都"),
+            ("09:05", "抵達本館"),
+            ("09:15", "領雪具與纜車票"),
+            ("10:00", "西山自由滑雪，11:15 收板"),
+            *RESORT_AFTERNOON,
+        ],
+        [("d3makkari", "留壽都本館往返真狩"), *MEETING_MAPS],
+        "看不清山頂、路況不佳或出發太晚，就留在園區滑雪。下午兩項體驗照原計畫，集合時間以預約通知為準。",
+        "d3-makkari",
     ),
     "indoor": (
         "留在本館玩",
@@ -235,6 +254,17 @@ def read(name):
     return json.loads((DATA / (name + ".json")).read_text())
 
 
+def makkari_map():
+    # D3 原路往返，只畫一條線。從 D2 的 OSRM 路線找出距道之驛最近的節點，
+    # 取該點到本館的一段反向使用，避免帶入 D2 從水之驛出發的路線。
+    data = read("makkari")
+    nodes = data["routes"]["makkari"].removeprefix("M").split("L")
+    station = data["points"]["makkari"]
+    stop = min(nodes, key=lambda xy: math.dist(tuple(map(float, xy.split(","))), station))
+    data["routes"]["d3makkari"] = "M" + "L".join(reversed(nodes[nodes.index(stop) :]))
+    return data
+
+
 def when(keys):
     default = {"all", "map-region", "day0"}
     return f' data-when="{keys}"' + (
@@ -281,6 +311,12 @@ def chooser():
             "留壽都方案",
             [("ski", "A　滑雪與體驗"), ("indoor", "B　室內活動")],
             "day3",
+        ),
+        controls(
+            "morning",
+            "早餐後的行程",
+            [("ski", "不開車・自由滑雪"), ("d3makkari", "晴天補拍真狩")],
+            "ski d3makkari",
         ),
         controls(
             "city",
@@ -340,7 +376,7 @@ def card(key):
         items.append(
             f'          <a class="gm-go" {link}>{name}<span aria-hidden="true"> ↗</span></a>'
         )
-    more = "看即時影像與詳細行程" if key == "makkari" else "查看詳細行程"
+    more = "看即時影像與詳細行程" if key in ("makkari", "d3makkari") else "查看詳細行程"
     items.append(f'          <a class="gm-more" href="#{anchor}">{more}</a>')
     return "\n".join(items + ["        </div>", "      </div>"])
 
@@ -366,9 +402,11 @@ PINS = {
         ("lunch", "upper", "水之驛", "normal water"),
     ],
     "makkari": [
-        ("lunch", "left", "水之驛|14:20 出發"),
-        ("makkari", "left", "真狩|15:00–15:25"),
-        ("hotel", "right", "留壽都|約 15:50"),
+        ("lunch", "left", "水之驛|14:20 出發", "makkari"),
+        ("makkari", "left", "真狩|15:00–15:25", "makkari"),
+        ("hotel", "right", "留壽都|約 15:50", "makkari"),
+        ("hotel", "top", "留壽都本館|07:45 去・09:05 回", "d3makkari"),
+        ("makkari", "left", "真狩道之驛|08:15–08:35", "d3makkari"),
         ("yotei", "left", "羊蹄山"),
     ],
     "resort": [
@@ -449,7 +487,8 @@ def frame(name, data, island):
             '        <span class="gm-north">往留壽都</span><span class="gm-lake-name">洞爺湖</span>'
         )
     if name == "makkari":
-        rows.append('        <span class="gm-orient">午餐後路線・北向上</span>')
+        rows.append(f'        <span class="gm-orient"{when("makkari")}>午餐後路線・北向上</span>')
+        rows.append(f'        <span class="gm-orient"{when("d3makkari")}>原路往返・北向上</span>')
     if name == "resort":
         rows.append('        <span class="gm-orient">西山側在上・場區示意</span>')
     if name in ["b1", "b2", "b3", "b4"]:
@@ -464,7 +503,7 @@ def render():
     layers = {
         "region": read("region"),
         "lake": local["d2"],
-        "makkari": read("makkari"),
+        "makkari": makkari_map(),
         "resort": local["d3"],
         "pass": day4,
         **read("sapporo"),
