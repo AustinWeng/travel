@@ -34,6 +34,46 @@ def contrast(a, b):
     return (bb + 0.05) / (aa + 0.05)
 
 
+def check_makkari(frame, segments):
+    data = json.loads((GEN.parent / "hokkaido" / f"{frame}.json").read_text())
+    points = data["points"]
+    paths = {
+        key: [tuple(map(float, xy.split(","))) for xy in path.removeprefix("M").split("L")]
+        for key, path in segments.items()
+    }
+    back = paths["makkariReturn"]
+    assert math.dist(back[0], points["makkari"]) < 4
+    if frame == "makkari":
+        d2, d3 = paths["makkari"], paths["d3makkari"]
+        # 去程只共用道道 66 號到道之驛，D3 不繞到水之驛。
+        assert math.dist(d2[0], points["lunch"]) < 1
+        assert math.dist(d3[0], points["hotel"]) < 1
+        assert min(math.dist(p, points["lunch"]) for p in d3) > 100
+        junction = (277, 188.1)
+        assert d2[d2.index(junction):] == d3[d3.index(junction):]
+        assert d3[-1] == back[0] and math.dist(d3[-1], points["makkari"]) < 1
+        assert math.dist(back[-1], points["hotel"]) < 1
+        assert data["_route_lonlat"]["returnVia"] == [
+            [140.802221, 42.766733], [140.796088, 42.774907], [140.78891, 42.771996]
+        ]
+        bridge = (186.3, 141.8)
+    else:
+        assert data["_lonlat"]["bridge"] == [140.80235, 42.76865]
+        assert data["_lonlat"]["record"] == [140.80225, 42.76778]
+        assert points["turn"][1] < points["bridge"][1] < points["record"][1] < points["makkari"][1]
+        assert math.dist(points["makkari"], points["bridge"]) > 100
+        assert any(0 <= bearing <= 5 and y < points["bridge"][1] for x, y, bearing in data["arrows"])
+        bridge = points["bridge"]
+    # 主圖和村內放大圖都必須從南往北穿越橋心，再向西繞回；北向上時 y 遞減。
+    bx, by = bridge
+    crossings = [
+        i for i, ((x, y), (xx, yy)) in enumerate(zip(back, back[1:]))
+        if y >= by > yy and abs(x + (xx - x) * (by - y) / (yy - y) - bx) < 1
+    ]
+    assert len(crossings) == 1
+    assert any(x < bx - 10 and y < by for x, y in back[crossings[0] + 1:])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path)
@@ -62,11 +102,12 @@ def main():
     ]
     ns = {"s": "http://www.w3.org/2000/svg"}
     frames = re.findall(r'class="gm-frame gm-map-([a-z0-9]+)"', embedded)
-    assert len(frames) == len(svgs) == 9
+    assert len(frames) == len(svgs) == 10
     routes = {
         "region": {"d1", "d2", "b", "d5", "fv"},
         "lake": {"normal", "snow", "sairo"},
-        "makkari": {"makkari", "d3makkari"},
+        "makkari": {"makkari", "d3makkari", "makkariReturn"},
+        "village": {"makkariReturn"},
         "resort": {"walk", "rail"},
         "pass": {"b"},
         "b1": {"drive"},
@@ -76,21 +117,16 @@ def main():
     }
     assert set(frames) == routes.keys()
     for frame, svg in zip(frames, svgs):
-        assert svg.attrib["viewBox"] == "0 0 460 390"
+        height = 310 if frame == "village" else 390
+        assert svg.attrib["viewBox"] == f"0 0 460 {height}"
         assert svg.find("s:path[@class='gm-land']", ns).attrib["d"]
         segments = {
             p.attrib["data-line"]: p.attrib["d"]
             for p in svg.findall(".//s:path[@data-line]", ns)
         }
         assert segments.keys() == routes[frame] and all(segments.values()), frame
-        if frame == "makkari":
-            # D3 原路往返，不應帶入 D2 的水之驛。線形端點容許與地標差一個圖上單位。
-            points = json.loads((GEN.parent / "hokkaido/makkari.json").read_text())["points"]
-            d3 = segments["d3makkari"][1:].split("L")
-            d2 = segments["makkari"][1:].split("L")
-            assert d3 == d2[::-1][:len(d3)]
-            for node, place in [(d3[0], "hotel"), (d3[-1], "makkari")]:
-                assert math.dist(tuple(map(float, node.split(","))), points[place]) < 1
+        if frame in ("makkari", "village"):
+            check_makkari(frame, segments)
     for x, y in re.findall(r'data-xy="([\d.]+),([\d.]+)"', embedded):
         assert 0 <= float(x) <= 460 and 0 <= float(y) <= 390
     locators = re.findall(r'<svg class="gm-island".*?</svg>', embedded, re.DOTALL)
@@ -107,7 +143,7 @@ def main():
         box = svg.find("s:rect", ns)
         x, y, w, h = (float(box.attrib[k]) for k in ("x", "y", "width", "height"))
         assert 0 < x < x + w < 98 and 0 < y < y + h < 87
-    print("PASS 手機與桌面共用九張圖、路線、點位及全島定位框")
+    print("PASS 手機與桌面共用十張圖、真狩別橋北向路線、點位及全島定位框")
     ids = re.findall(r'\bid="([^"]+)"', html)
     assert len(ids) == len(set(ids)), "頁面 id 重複"
     for link in re.findall(r'href="#([^"]+)"', embedded):
@@ -137,14 +173,14 @@ def main():
     )
     nav = re.findall(r'data-trip-link="(\w+)"', embedded)
     base = re.findall(r'class="maplink" data-route="(\w+)"', html)
-    assert len(base) == len(set(base)) == 13
+    assert len(base) == 15 and len(set(base)) == 14 and base.count("makkariReturn") == 2
     # A 案的兩張卡共用前段 d2，正文仍僅一條 d2 導航。
     assert Counter(nav) == Counter([*base, "d2", "fv"])
     assert all(re.search(rf"\b{key}: dir\(", html) for key in base)
     lake_stops = {}
     for key, links in {
         "normal": ["d2", "d2end"],
-        "makkari": ["d2", "d2makkari"],
+        "makkari": ["d2", "d2makkari", "makkariReturn"],
         "water": ["d2b"],
         "sairo": ["d2snow"],
     }.items():
@@ -152,43 +188,60 @@ def main():
         assert re.findall(r'data-trip-link="(\w+)"', card) == links, key
         lake_stops[key] = re.findall(r"<li><span>([^<]+)</span>([^<]+)</li>", card)
         if key == "makkari":
-            assert "水之驛起約 32 km" in card and "17:00 前預約付款" in card
+            assert "水之驛起約 38 km・冬季車程估 85 分鐘" in card and "17:00 前預約付款" in card
         else:
             assert "真狩" not in card
     assert lake_stops["normal"][-1] == ("15:00", "留壽都本館入住")
     assert lake_stops["makkari"] == lake_stops["normal"][:-1] + [
         ("14:20", "水之驛出發"),
-        ("15:00", "預計抵達真狩，拍羊蹄山"),
-        ("15:25", "最晚離開真狩，折返留壽都"),
-        ("15:50", "預計抵達留壽都本館"),
+        ("15:00", "真狩道之驛停車拍照"),
+        ("15:15", "最晚離開道之驛"),
+        ("15:20", "預計北行過真狩別橋，副駕錄影，不停車"),
+        ("16:00", "預計抵達留壽都本館"),
     ]
     assert 'class="gm-more" href="#d2-makkari">看即時影像與詳細行程' in embedded
     detour = embedded.split('class="gm-frame gm-map-makkari"', 1)[1].split("</div>", 1)[0]
     assert all(term in detour for term in ("水之驛", "真狩", "留壽都", "羊蹄山", "gm-peak"))
     direct = re.search(r"\bd2end: dir\(([^\n]+)\)", html)[1]
     assert direct == "'とうや水の駅食堂TSUDOU', 'ルスツリゾートホテル＆コンベンション'"
-    via = "['42.739339,140.880522', '道の駅 真狩フラワーセンター']"
-    assert f"d2makkari: dir({direct}, {via})" in html
+    village = embedded.split('class="gm-frame gm-map-village"', 1)[1].split("</div>", 1)[0]
+    assert 'data-when="map-makkari"' in village and 'class="gm-arrow"' in village
+    for term in ("真狩道之驛", "停車拍照", "真狩別橋", "北行不停車", "副駕開錄", "左轉往二世谷"):
+        assert term in village
+    station = "'道の駅 真狩フラワーセンター'"
     resort = "'ルスツリゾートホテル＆コンベンション'"
-    assert f"d3makkari: dir({resort}, {resort}, ['道の駅 真狩フラワーセンター'])" in html
+    assert f"d2makkari: dir('とうや水の駅食堂TSUDOU', {station}, ['42.739339,140.880522'])" in html
+    assert f"d3makkari: dir({resort}, {station})" in html
+    via = "['42.766733,140.802221', '42.774907,140.796088', '42.771996,140.788910']"
+    assert f"makkariReturn: dir({station}, {resort}, {via})" in html
+    assert f"makkariDirect: dir({station}, {resort})" in html
+    view = "https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=42.76865,140.80235&amp;heading=3&amp;pitch=0&amp;fov=20"
+    for day, key in [("d2", "makkari"), ("d3", "d3makkari")]:
+        detail = html.split(f'id="{day}-makkari"', 1)[1].split("</article>", 1)[0]
+        assert detail.index(f'data-route="{day}makkari"') < detail.index('data-route="makkariReturn"')
+        card = embedded.split(f'data-card="{key}"', 1)[1].split('class="gm-more"', 1)[0]
+        assert f'data-trip-link="makkariReturn" href="#{day}-makkari"' in card
+        assert view in detail and view in card
     assert 'class="gm-more" href="#d3-makkari">看即時影像與詳細行程' in embedded
     assert 'data-trip-link="d3makkari" href="#d3-makkari"' in embedded
-    for label in ("留壽都本館", "真狩道之驛", "原路往返"):
-        assert re.search(rf'data-when="d3makkari"[^>]*>(?:<b>)?{label}', detour)
-    assert '08:15–08:35' in detour and '07:45 去・09:05 回' in detour
+    for label in ("留壽都本館", "真狩道之驛", "本館往返"):
+        assert re.search(rf'data-when="d3makkari"[^>]*>(?:<b[^>]*>)?{label}', detour)
+    assert '08:10–08:20' in detour and '07:40 去・09:05 回' in detour
+    assert '15:00–15:15' in detour and '約 16:00' in detour
     ski = embedded.split('data-card="ski"', 1)[1].split('class="gm-more"', 1)[0]
     photo = embedded.split('data-card="d3makkari"', 1)[1].split('class="gm-more"', 1)[0]
     assert "真狩" not in ski and "data-trip-link" not in ski
-    assert re.findall(r'data-trip-link="(\w+)"', photo) == ["d3makkari"]
-    assert "往返約 20 km" in photo and "冬季單程預留 30 分鐘" in photo
+    assert re.findall(r'data-trip-link="(\w+)"', photo) == ["d3makkari", "makkariReturn"]
+    assert "往返約 25 km・冬季車程估 75 分鐘" in photo
     stop = r"<li><span>([^<]+)</span>([^<]+)</li>"
     normal = re.findall(stop, ski)
     assert normal[0] == ("09:00", "西山全家自由滑雪") and normal[1][0] == "11:30"
     assert re.findall(stop, photo) == [
         ("07:00", "早餐時看真狩即時影像、查路況"),
-        ("07:45", "從留壽都本館出發"),
-        ("08:15", "道の駅 真狩フラワーセンター拍照"),
-        ("08:35", "原路返回留壽都"),
+        ("07:40", "從留壽都本館出發"),
+        ("08:10", "真狩道之驛停車拍照"),
+        ("08:20", "最晚離開道之驛"),
+        ("08:25", "預計北行過真狩別橋，副駕錄影，不停車"),
         ("09:05", "抵達本館"),
         ("09:15", "領雪具與纜車票"),
         ("10:00", "西山自由滑雪，11:15 收板"),
@@ -233,7 +286,7 @@ def main():
         embedded,
         re.IGNORECASE,
     )
-    print("PASS 五日錨點、14 組行程、14 條導航、真狩往返與離線圖層")
+    print("PASS 五日錨點、14 組行程、15 條地圖導航、真狩分段導航與離線圖層")
     # 直接取頁面 token，不複製配色到測試中。
     palettes = re.findall(r"(?<!\w)#geomap\s*\{([^}]*--gm-ocean[^}]*)\}", html)
     assert len(palettes) == 3, "需含 light、system dark、explicit dark"

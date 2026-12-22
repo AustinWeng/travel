@@ -41,6 +41,7 @@
     const routes = {all:['d1','d2','b','d5'], water:['snow'], ski:['rail','walk'],
       indoor:[], pass:['b'], b1:['drive'], b2:['drive'], b3:['drive'], b4:['walk']};
     const selected = routes[frame === 'pass' ? frame : tour] || [tour];
+    if (frame === 'makkari') selected.push('makkariReturn');
 
     choices.forEach(el => el.setAttribute('aria-pressed', String(state[el.dataset.pick] === el.value)));
     layers.forEach(el => el.toggleAttribute('hidden', !active(el.dataset.when)));
