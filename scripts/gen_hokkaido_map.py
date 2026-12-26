@@ -4,7 +4,7 @@
 
 import argparse
 import json
-import math
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -38,6 +38,12 @@ LAKE = [
     ("13:15", "水之驛 TSUDOU 午餐"),
 ]
 TO_LUNCH = ("d2", "沿湖到水之驛")
+BRIDGE_RETURN = ("makkariReturn", "② 北向過真狩別橋回本館")
+BRIDGE_VIEW = (
+    "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.76865,140.80235&heading=3&pitch=0&fov=20",
+    "真狩別橋北向街景",
+)
+BRIDGE_PASS = "預計北行過真狩別橋，副駕錄影，不停車"
 SNOW = [
     ("10:30", "乃の風退房"),
     ("10:45", "火山科學館"),
@@ -78,15 +84,16 @@ CARDS = {
     ),
     "makkari": (
         "晴天去真狩拍羊蹄山",
-        "水之驛起約 32 km・午餐時看即時影像",
+        "水之驛起約 38 km・冬季車程估 85 分鐘",
         LAKE
         + [
             ("14:20", "水之驛出發"),
-            ("15:00", "預計抵達真狩，拍羊蹄山"),
-            ("15:25", "最晚離開真狩，折返留壽都"),
-            ("15:50", "預計抵達留壽都本館"),
+            ("15:00", "真狩道之驛停車拍照"),
+            ("15:15", "最晚離開道之驛"),
+            ("15:20", BRIDGE_PASS),
+            ("16:00", "預計抵達留壽都本館"),
         ],
-        [TO_LUNCH, ("d2makkari", "水之驛經真狩到留壽都")],
+        [TO_LUNCH, ("d2makkari", "① 水之驛到真狩道之驛"), BRIDGE_RETURN, BRIDGE_VIEW],
         "若山頂不清楚、行程延誤或路況轉差，略過真狩，安全時直達飯店。隔天的犬橇和雪上泛舟須在 17:00 前預約付款。",
         "d2-makkari",
     ),
@@ -126,18 +133,19 @@ CARDS = {
     ),
     "d3makkari": (
         "早餐後去真狩補拍羊蹄山",
-        "往返約 20 km・冬季單程預留 30 分鐘",
+        "往返約 25 km・冬季車程估 75 分鐘",
         [
             ("07:00", "早餐時看真狩即時影像、查路況"),
-            ("07:45", "從留壽都本館出發"),
-            ("08:15", "道の駅 真狩フラワーセンター拍照"),
-            ("08:35", "原路返回留壽都"),
+            ("07:40", "從留壽都本館出發"),
+            ("08:10", "真狩道之驛停車拍照"),
+            ("08:20", "最晚離開道之驛"),
+            ("08:25", BRIDGE_PASS),
             ("09:05", "抵達本館"),
             ("09:15", "領雪具與纜車票"),
             ("10:00", "西山自由滑雪，11:15 收板"),
             *RESORT_AFTERNOON,
         ],
-        [("d3makkari", "留壽都本館往返真狩"), *MEETING_MAPS],
+        [("d3makkari", "① 本館到真狩道之驛"), BRIDGE_RETURN, BRIDGE_VIEW, *MEETING_MAPS],
         "看不清山頂、路況不佳或出發太晚，就留在園區滑雪。下午兩項體驗照原計畫，集合時間以預約通知為準。",
         "d3-makkari",
     ),
@@ -257,17 +265,6 @@ def read(name):
     return json.loads((DATA / (name + ".json")).read_text())
 
 
-def makkari_map():
-    # D3 原路往返，只畫一條線。從 D2 的 OSRM 路線找出距道之驛最近的節點，
-    # 取該點到本館的一段反向使用，避免帶入 D2 從水之驛出發的路線。
-    data = read("makkari")
-    nodes = data["routes"]["makkari"].removeprefix("M").split("L")
-    station = data["points"]["makkari"]
-    stop = min(nodes, key=lambda xy: math.dist(tuple(map(float, xy.split(","))), station))
-    data["routes"]["d3makkari"] = "M" + "L".join(reversed(nodes[nodes.index(stop) :]))
-    return data
-
-
 def when(keys):
     default = {"all", "map-region", "day0"}
     return f' data-when="{keys}"' + (
@@ -373,7 +370,7 @@ def card(key):
         items.append('          <span class="gm-provider">Google Maps 導航</span>')
     for route, name in navigation:
         if route.startswith("https://"):
-            link = f'href="{route}" target="_blank" rel="noopener"'
+            link = f'href="{escape(route)}" target="_blank" rel="noopener"'
         else:
             link = f'data-trip-link="{route}" href="#{anchor}"'
         items.append(
@@ -406,11 +403,16 @@ PINS = {
     ],
     "makkari": [
         ("lunch", "left", "水之驛|14:20 出發", "makkari"),
-        ("makkari", "left", "真狩|15:00–15:25", "makkari"),
-        ("hotel", "right", "留壽都|約 15:50", "makkari"),
-        ("hotel", "top", "留壽都本館|07:45 去・09:05 回", "d3makkari"),
-        ("makkari", "left", "真狩道之驛|08:15–08:35", "d3makkari"),
+        ("makkari", "bottom", "真狩道之驛|15:00–15:15", "makkari"),
+        ("hotel", "right", "留壽都|約 16:00", "makkari"),
+        ("hotel", "top", "留壽都本館|07:40 去・09:05 回", "d3makkari"),
+        ("makkari", "bottom", "真狩道之驛|08:10–08:20", "d3makkari"),
         ("yotei", "left", "羊蹄山"),
+    ],
+    "village": [
+        ("makkari", "bottom", "真狩道之驛|停車拍照"),
+        ("bridge", "right", "真狩別橋|北行不停車"),
+        ("turn", "right", "左轉往二世谷"),
     ],
     "resort": [
         ("ski", "right", "西山滑雪區", "ski"),
@@ -439,14 +441,17 @@ PINS = {
 
 def pin(data, name, side, text, show=""):
     x, y = data["points"][name]
-    assert 0 <= x <= 460 and 0 <= y <= 390
+    height = data.get("height", 390)
+    assert 0 <= x <= 460 and 0 <= y <= height
     attrs = when(show) if show else ""
     label, _, note = text.partition("|")
     extra = f"<small>{note}</small>" if note else ""
     marker = " gm-peak" if name == "yotei" else ""
+    # 道之驛的東南方是往本館的車道，兩張圖的標籤都向左下方避讓。
+    offset = ' style="transform:translate(-90%,11px)"' if name == "makkari" else ""
     return (
-        f'        <span class="gm-label gm-{side}{marker}" data-xy="{x},{y}" style="left:{x / 4.6:.3f}%;top:{y / 3.9:.3f}%"{attrs}>'
-        f"<b>{label}{extra}</b></span>"
+        f'        <span class="gm-label gm-{side}{marker}" data-xy="{x},{y}" style="left:{x / 4.6:.3f}%;top:{100 * y / height:.3f}%"{attrs}>'
+        f"<b{offset}>{label}{extra}</b></span>"
     )
 
 
@@ -456,10 +461,16 @@ def frame(name, data, island):
         if name == "region"
         else "當日路線"
     )
+    height = data.get("height", 390)
+    ratio = f' style="aspect-ratio:460/{height}"' if height != 390 else ""
+    layer = "map-" + name
+    if name == "village":
+        layer = "map-makkari"
+        desc = "真狩村放大圖。道之驛停車拍照後往西，右轉向北，副駕在真狩別橋前開始錄影，過橋不停車。岔路左轉往二世谷，繞西側回本館。"
     clip = "gm-land-" + name
     rows = [
-        f'      <div class="gm-frame gm-map-{name}" role="img" aria-label="{desc}"{when("map-" + name)}>',
-        '        <svg class="gm-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 390" aria-hidden="true">',
+        f'      <div class="gm-frame gm-map-{name}" role="img" aria-label="{desc}"{when(layer)}>',
+        f'        <svg class="gm-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 {height}" aria-hidden="true"{ratio}>',
         f'          <path class="gm-land" id="{clip}" d="{data["land"]}"/>',
         f'          <clipPath id="{clip}-clip"><use href="#{clip}"/></clipPath>',
         f'          <g clip-path="url(#{clip}-clip)">',
@@ -473,6 +484,13 @@ def frame(name, data, island):
         rows.append(
             f'          <path class="gm-route gm-route-{route}" data-line="{route}" d="{path}"{hidden}/>'
         )
+    if name == "village":
+        # 箭頭依道路順序和方位角繪製，讓共用回程的行駛方向在手機也看得清楚。
+        for x, y, bearing in data["arrows"]:
+            rows.append(
+                f'          <path class="gm-arrow" transform="translate({x} {y}) rotate({bearing})" '
+                'd="M0 -12L10 9L0 5L-10 9Z" fill="var(--gm-drive)" stroke="var(--gm-paper)" stroke-width="1.5"/>'
+            )
     rows.append("        </svg>")
     if "rect" in data:
         x, y, w, h = data["rect"]
@@ -491,7 +509,13 @@ def frame(name, data, island):
         )
     if name == "makkari":
         rows.append(f'        <span class="gm-orient"{when("makkari")}>午餐後路線・北向上</span>')
-        rows.append(f'        <span class="gm-orient"{when("d3makkari")}>原路往返・北向上</span>')
+        rows.append(f'        <span class="gm-orient"{when("d3makkari")}>本館往返・北向上</span>')
+    if name == "village":
+        x, y = data["points"]["record"]
+        rows.append('        <span class="gm-orient">真狩村放大・↑ 羊蹄山</span>')
+        rows.append(
+            f'        <span class="gm-legend" style="top:{100*y/height:.3f}%;right:calc({100-x/4.6:.3f}% + 9px);bottom:auto;transform:translateY(-50%)">副駕開錄</span>'
+        )
     if name == "resort":
         rows.append('        <span class="gm-orient">西山側在上・場區示意</span>')
     if name in ["b1", "b2", "b3", "b4"]:
@@ -506,7 +530,8 @@ def render():
     layers = {
         "region": read("region"),
         "lake": local["d2"],
-        "makkari": makkari_map(),
+        "makkari": read("makkari"),
+        "village": read("village"),
         "resort": local["d3"],
         "pass": day4,
         **read("sapporo"),
