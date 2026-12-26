@@ -209,6 +209,14 @@ def main():
         assert "道の駅 望羊中山" in drive and "クロスホテル札幌" in drive
         assert "<span>10:45</span>望羊中山休息，晴天拍羊蹄山" in card
         evening = [("19:00", "從飯店步行到大通 BISSE")]
+        if key == "b1":
+            evening = [
+                ("16:20", "離園回飯店"),
+                ("17:00", "預計入住"),
+                ("17:30", "逛大丸、ステラプレイス"),
+                ("18:40", "回飯店放東西"),
+                *evening,
+            ]
         if key == "b4":
             evening = [
                 ("15:30", "AOAO SAPPORO 入館"),
